@@ -1,0 +1,25 @@
+# Training outputs and logs (models and datasets live on the Hugging Face Hub)
+outputs/
+wandb/
+*.safetensors
+*.pt
+*.ckpt
+
+# Large media: keep build photos and the README GIF, put full videos on the Hub or YouTube
+*.mp4
+*.mov
+!media/gifs/*.gif
+
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
+
+# Secrets
+.env
+*.token
