@@ -1,0 +1,37 @@
+# Each path's owner is asked to review any PR that touches it.
+# The last matching line wins, so the default comes first.
+# A handle only takes effect once that person has write access to the repo.
+
+# Default and project-level files: the P1 lead (ZP)
+*                              @zeelpatel2
+
+# ZP: arm build, calibration, recording SOP, recording demos
+/docs/setup.md                 @zeelpatel2
+/docs/SOP.md                   @zeelpatel2
+/scripts/teleop.sh             @zeelpatel2
+/scripts/record.sh             @zeelpatel2
+/results/recording_log.csv     @zeelpatel2
+/calibration/                  @zeelpatel2
+/media/build/                  @zeelpatel2
+
+# MM: training pipeline (ACT on Colab), statistics, P2 QC on P1 data
+/scripts/train.sh              @MayureshMore
+/configs/                      @MayureshMore
+/docs/model_card.md            @MayureshMore
+
+# SP: trial protocol, rubric, scoring, failure analysis, generalization
+/docs/eval_protocol.md         @Shradhapujari
+/docs/failure_analysis.md      @Shradhapujari
+/scripts/eval.sh               @Shradhapujari
+/results/trials.csv            @Shradhapujari
+/media/gifs/                   @Shradhapujari
+
+# Shared files: every owner whose workstream uses them
+# evaltool.py: schedule (SP), report statistics (MM), demos summary (ZP)
+/eval/                         @MayureshMore @Shradhapujari @zeelpatel2
+# config.sh: ports and cameras (ZP), training settings (MM), eval timing (SP)
+/scripts/config.sh             @zeelpatel2 @MayureshMore @Shradhapujari
+
+# Team rules and repo tooling: the lead
+/CLAUDE.md                     @zeelpatel2
+/.github/                      @zeelpatel2
