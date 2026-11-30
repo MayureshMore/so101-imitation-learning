@@ -26,8 +26,12 @@ EPISODE_TIME_S="${EPISODE_TIME_S:-20}"          # max length of one demo
 RESET_TIME_S="${RESET_TIME_S:-10}"              # time to move the cube to the next spot
 EVAL_EPISODE_TIME_S="${EVAL_EPISODE_TIME_S:-30}"  # time limit for one evaluation trial
 
-# --- Training -----------------------------------------------------------------
+# --- Training and Trackio (MM) ------------------------------------------------
 DEVICE="${DEVICE:-cuda}"                        # cuda on Colab/Kaggle, mps on Apple silicon
+RAN_BY="${RAN_BY:-CHANGE_ME}"                   # who runs the training: MM, ZP or SP
+SEED="${SEED:-1000}"                            # one seed per model, the same for every run (D7)
+TRACKIO_PROJECT="${TRACKIO_PROJECT:-so101-imitation-learning}"  # named like the repo (D2)
+TRACKIO_SPACE="${TRACKIO_SPACE:-}"              # optional HF Space for the curves, e.g. <hf-org>/so101-training
 
 CAMERAS="{ wrist: {type: opencv, index_or_path: ${WRIST_CAM}, width: ${CAM_W}, height: ${CAM_H}, fps: ${CAM_FPS}}, front: {type: opencv, index_or_path: ${FRONT_CAM}, width: ${CAM_W}, height: ${CAM_H}, fps: ${CAM_FPS}}}"
 
