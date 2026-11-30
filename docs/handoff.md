@@ -2,6 +2,20 @@
 
 Updated at the end of every session. Newest session at the top.
 
+## 2026-11-30 · driver: MM · issues #6 and #10
+
+### Done
+- #6 on `mm/refactor/split-evaltool` (stacked on `zp/docs/plan`): `evaltool.py` split into `schedule.py` (SP), `stats.py` (MM), `demos.py` (ZP) and `common.py`; CODEOWNERS per module. A 21-case harness shows byte-identical output before and after.
+- #10 on `mm/feat/results-provenance` (stacked on #6): provenance table in `report`, `train-record` command for `results/train/<run>.json`, `rescore` command for the second scorer. 20 tests pass. `rescore.csv` gains `experiment` and `video_ref` (plan section 5.2 updated).
+- PR texts for both are in `SO-101/pr-texts/` on Mayuresh's machine.
+
+### Next
+- After the setup and plan PRs merge: rebase #6 onto `main` (`git rebase --onto main zp/docs/plan mm/refactor/split-evaltool`), open its PR; then the same for #10 onto #6's merged result.
+- MM-3 (#8): `train.sh` for v0.7.0 and Trackio, once ZP accepts D2 (#1).
+
+### Blockers
+- Both branches wait on #1 (Zeel opening the setup and plan PRs). Zeel's repo invitation is still pending.
+
 ## 2026-11-29 · driver: MM
 
 ### Done
