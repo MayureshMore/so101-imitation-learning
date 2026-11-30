@@ -16,7 +16,7 @@ Entries say when someone worked inside another person's workstream.
 ## Zeel Patel (ZP)
 
 - Lead: owns scope, `docs/decisions.md` and merges.
-- No work recorded yet.
+- **2026-11-30, decisions (#1).** Accepted D1–D4 and D6–D10 as lead. Chose no Trackio Space for D2 (local database copied off Colab), accepted Colab's Python 3.13 in D1, and set `<hf-org>` to `MSZ-Robotics` in D4.
 
 ## Mayuresh More (MM)
 
