@@ -12,13 +12,13 @@ The lead (ZP) updates this before each weekly sync. This first version was draft
 
 ### Next
 - Merge the team setup PR.
-- Agree the interfaces and the issue list in `docs/plan.md`, then create the issues.
-- ZP: arm build and calibration. SP: freeze the trial protocol (D5). MM: training pipeline on a public SO-101 dataset.
+- Approve plan v2 in `docs/plan.md`, then create the issues.
+- Week 3 per the plan: ZP builds and calibrates the arms; MM splits `evaltool`, adds provenance and proves the Colab pipeline; SP freezes the protocol, writes the scoring guide and designs the generalization changes.
 
 ### Blockers
 - Team placeholders not filled: `<github-org>`, `<hf-org>`, `<wandb-team>`.
-- Tracking tool not chosen (decisions D2).
-- ZP and SP need write access to the repo for `CODEOWNERS` review requests to work.
+- Decisions D1–D10 are proposed in plan v2 and wait for the lead.
+- ZP and SP have repo invitations with write access (sent 2026-11-29). `CODEOWNERS` review requests work once they accept.
 - Hardware state (parts, arms, power supplies): TODO, ZP to fill in.
 
 ### Risks
