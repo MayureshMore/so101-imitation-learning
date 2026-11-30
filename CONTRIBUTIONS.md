@@ -43,6 +43,10 @@ Entries say when someone worked inside another person's workstream.
   (code commit, input SHA-256, UTC time); new `train-record` command writes
   `results/train/<run>.json`; new `rescore` command picks trials for the blind second scorer
   (D8). Shared provenance helpers added to `eval/common.py`. 11 new tests.
+- **2026-11-30, `train.sh` for LeRobot v0.7.0 and Trackio (#8).** Trackio logging with the
+  team's run names, `RAN_BY`, `SEED` and Trackio settings in my section of `scripts/config.sh`,
+  a `CHECK_ONLY=1` argument check (`scripts/check_train_args.py`), and the model card template
+  updated for v0.7.0 (`lerobot-rollout`, D4 names, one seed, provenance rows).
 - **2026-11-29, not yet committed:** an audit of the scripts against LeRobot v0.7.0, and a
   prototype demo-quality checker that belongs to P2. Both are described in `docs/handoff.md`
   and go to their owners through issues.
