@@ -17,6 +17,11 @@ Entries say when someone worked inside another person's workstream.
 
 - Lead: owns scope, `docs/decisions.md` and merges.
 - **2026-11-30, decisions (#1).** Accepted D1–D4 and D6–D10 as lead. Chose no Trackio Space for D2 (local database copied off Colab), accepted Colab's Python 3.13 in D1, and set `<hf-org>` to `MSZ-Robotics` in D4.
+- **2026-11-30, LeRobot v0.7.0 updates (#7).** `docs/setup.md` pinned to v0.7.0 on Python
+  3.12 with the install extras; `scripts/record.sh` passes `--dataset.no_stamp=true` and has a
+  `CHECK_ONLY=1` mode backed by `scripts/check_record_args.py`; clean set renamed to
+  `so101_cube_to_bowl_clean`; W&B key removed from `.env.example` (D2). Based on MM's audit
+  patch of the scripts against v0.7.0.
 
 ## Mayuresh More (MM)
 
