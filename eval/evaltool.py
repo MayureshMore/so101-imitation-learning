@@ -4,26 +4,34 @@
   schedule  append a balanced, randomised trial order to results/trials.csv
   report    summary, success by spot, failure modes and pairwise comparisons (Markdown)
   demos     summarise results/recording_log.csv: episodes per spot, re-records, flaw tags
+  rescore   pick trials for a second, blind scorer and append them to results/rescore.csv
+  train-record  write results/train/<run>.json for one training run
 
 Examples:
   python eval/evaltool.py schedule --experiment quality --conditions clean50 sloppy50 \\
       --trials 20 --spots 5 --seed 1 --append results/trials.csv
   python eval/evaltool.py report results/trials.csv --out results/RESULTS.md
   python eval/evaltool.py demos results/recording_log.csv
+  python eval/evaltool.py rescore results/trials.csv --experiment quality --seed 1 \\
+      --append results/rescore.csv
 """
 
 # Command-line entry point only. Each subcommand lives in its owner's module:
-#   schedule.py  SP (trial protocol, trials.csv schema)
-#   stats.py     MM (report, Wilson interval, Fisher exact test)
-#   demos.py     ZP (recording log summary)
-#   common.py    shared helpers
+#   schedule.py      SP (trial protocol, trials.csv schema)
+#   stats.py         MM (report, Wilson interval, Fisher exact test)
+#   demos.py         ZP (recording log summary)
+#   rescore.py       MM (second-scorer pick)
+#   train_record.py  MM (training-run provenance)
+#   common.py        shared helpers, including provenance
 from __future__ import annotations
 
 import argparse
 
 import demos
+import rescore
 import schedule
 import stats
+import train_record
 from demos import LOG_FIELDS
 from schedule import KNOWN_MODES, OUTCOMES, TRIAL_FIELDS
 from stats import fisher_exact, wilson
@@ -37,6 +45,8 @@ def main(argv: list[str] | None = None) -> None:
     schedule.add_parser(sub)
     stats.add_parser(sub)
     demos.add_parser(sub)
+    rescore.add_parser(sub)
+    train_record.add_parser(sub)
     args = parser.parse_args(argv)
     args.func(args)
 
