@@ -1,0 +1,2 @@
+# Tools for checks before a commit. The pre-commit hooks pin their own versions.
+pre-commit==4.7.0
