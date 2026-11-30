@@ -16,6 +16,7 @@
 #
 # CHECK_ONLY=1 parses and validates the arguments the way lerobot-train does, then stops.
 # Nothing is downloaded, trained or pushed, so it runs on a laptop with DEVICE=cpu.
+# It uses `python` from PATH; set PYTHON to use another interpreter (the Colab notebook does).
 set -euo pipefail
 here="$(dirname "$0")"
 source "$here/config.sh"
@@ -61,7 +62,7 @@ if [[ -n "${TRACKIO_SPACE:-}" ]]; then
 fi
 
 if [[ "${CHECK_ONLY:-0}" == 1 ]]; then
-  run python "$here/check_train_args.py" "${args[@]}" "$@"
+  run "${PYTHON:-python}" "$here/check_train_args.py" "${args[@]}" "$@"
 else
   run lerobot-train "${args[@]}" "$@"
 fi
