@@ -2,6 +2,24 @@
 
 Updated at the end of every session. Newest session at the top.
 
+## 2026-11-30 (later) · driver: MM · issues #8 and #12
+
+### Done
+- #8 on `mm/fix/train-trackio` (stacked on #10): `train.sh` logs to Trackio with run names `<initials>-<run>-s<seed>`, takes `RAN_BY`, `SEED`, `TRACKIO_PROJECT` and `TRACKIO_SPACE` from MM's section of `config.sh`, accepts a full dataset repo ID and an optional `DATASET_REVISION`. `CHECK_ONLY=1` validates the flags with LeRobot's own parser (`scripts/check_train_args.py`) in about 6 s, with nothing downloaded. Model card template updated for v0.7.0. D2 is still Proposed; this follows it.
+- The old "stall while importing policies" did not come back: `lerobot-train --help` takes about 10 s. A parse-only check must import `lerobot.policies`, or `--policy.type` has no choices.
+- #12 on `mm/feat/colab-pipeline` (stacked on #8): `notebooks/train_act_colab.ipynb`. All cells ran locally in order on a 20-step run on the cached `lerobot/pusht`, with the login, dataset pin and model source cells replaced by local stand-ins.
+- PR texts for #8 and #12 are in `SO-101/pr-texts/` on Mayuresh's machine.
+- MM's part of the parked v0.7.0 audit (`train.sh`, the Trackio settings, the model card) is now applied through #8. The stash still holds ZP's part (`record.sh`, `setup.md`, `README.md`) and SP's (`eval.sh`); keep it until #7 and #14 are done.
+
+### Next
+- Run the notebook on Colab once `<hf-org>` exists (set `HF_ORG`, `REPO_REF` = `mm/feat/colab-pipeline` until merged). Commit the two files it produces (`configs/act_pipeline_test.json`, `results/train/act_pipeline_test.json`) on `mm/feat/colab-pipeline`. That closes #12 and unblocks SP-4 (#14).
+- After the setup and plan PRs merge, open the PRs in order: #6, #10, #8, #12, rebasing each onto `main` after the one before merges.
+- Not MM's files, still mentioning W&B: `docs/setup.md` (`wandb login`, ZP-3 #7), `README.md` (training curves link, ZP-11 #27), `.env.example` (`WANDB_API_KEY`, only needed if D2 changes).
+
+### Blockers
+- #12's Colab run needs `<hf-org>` (model push and Trackio Space) and the branch on GitHub.
+- MM-5 to MM-8 (#18, #19, #24, #25) wait for recorded data and trials.
+
 ## 2026-11-30 · driver: MM · issues #6 and #10
 
 ### Done
