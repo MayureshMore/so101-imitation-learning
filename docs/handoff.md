@@ -8,11 +8,14 @@ Updated at the end of every session. Newest session at the top.
 - Team setup on branch `zp/chore/team-setup`, done for the lead (ZP): team `CLAUDE.md`, `.github/CODEOWNERS`, PR template, `CONTRIBUTIONS.md`, `docs/STATUS.md`, `docs/decisions.md`, this file, `.gitignore` and `.env.example`, pre-commit hooks (gitleaks, ruff lint and format, file checks) and a CI workflow.
 - Plan v2 on branch `zp/docs/plan`: `docs/plan.md` rewritten with scope, decisions, a week-by-week task table for ZP, MM and SP, milestones, interfaces and 27 issues. Proposed decisions D2, D5 and D7–D10 added to `docs/decisions.md`. `PLAN.md` now points to `docs/plan.md`.
 - ZP (`zeelpatel2`) and SP (`Shradhapujari`) invited to the GitHub repo with write access.
+- Both branches pushed. Issues #1–#27 created from plan section 6, with "Blocked by" links. MM's 8 issues are assigned to MM; ZP's and SP's can't be assigned until they accept the repo invitations. PR texts are in `/tmp/pr-zp-chore-team-setup.md` and `/tmp/pr-zp-docs-plan.md`.
 
 ### Next
-- ZP and SP accept the repo invitations.
+- ZP and SP accept the repo invitations; then assign their issues:
+  `gh issue edit 1 2 7 9 11 13 15 16 20 21 27 --add-assignee zeelpatel2` and
+  `gh issue edit 3 4 5 14 17 22 23 26 --add-assignee Shradhapujari`.
 - ZP opens the setup PR from their own account; a reviewer who is not ZP approves; ZP merges with "Rebase and merge".
-- Team approves `docs/plan.md`; ZP marks D1–D10 Accepted; then the issues are created and assigned.
+- ZP opens the plan PR after the setup PR merges, then marks D1–D10 Accepted (#1).
 
 ### Blockers
 - `<github-org>`, `<hf-org>` and `<wandb-team>` are still placeholders.

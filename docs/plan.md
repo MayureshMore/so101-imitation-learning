@@ -1,10 +1,10 @@
 # P1 plan
 
-**Status:** draft v2 for team approval · drafted by MM on 2026-11-29 · lead: ZP
+**Status:** v2, approved by MM on 2026-11-29; the lead accepts it by merging the plan PR (ZP-1) · drafted by MM on 2026-11-29 · lead: ZP
 
-This replaces the scaffold's single-person checklist and the first draft of this file. No
-GitHub issues exist until the team approves it. Issue IDs (`ZP-1`, `MM-1`, …) are replaced by
-real issue numbers when the issues are created.
+This replaces the scaffold's single-person checklist and the first draft of this file. MM
+approved it on 2026-11-29, and each task in section 6 is a GitHub issue (#1–#27). The
+ID column shows each task's issue number. Issue titles start with the plan ID, for example `[ZP-1]`.
 
 ## 1. Goal and scope
 
@@ -146,43 +146,43 @@ run ID and date.
 
 | ID | Task | Blocked by | Done when |
 |---|---|---|---|
-| ZP-1 | Open the setup PR; mark D1–D10 Accepted (or change them) in `decisions.md` | — | Setup PR merged; decisions updated |
-| ZP-2 | Label both power supplies with their measured voltage; build both arms; set motor IDs | parts on hand | Voltages on supplies, arm jacks and in NOTES.md; a photo per build stage in `media/build/` |
-| ZP-3 | Apply MM's v0.7.0 patch to `docs/setup.md` and `scripts/record.sh`; rename the clean dataset in the SOP | ZP-1 | `record.sh` passes `--dataset.no_stamp=true`; argument check passes with no arm connected |
-| ZP-4 | Calibrate both arms; check teleop | ZP-2 | Calibration files in `calibration/`; ports in `config.sh`; 10 clean picks in a row logged |
-| ZP-5 | Tape the base, cameras and bowl; mark and measure S1–S5; set the camera indices | ZP-4 | `media/scene_top.jpg`; every `__` in SOP §2–3 filled |
-| ZP-6 | SOP dry run: 5 practice episodes, replayed in the visualizer | ZP-3, ZP-5 | `_practice` dataset on the Hub; SOP v1 has no `__` left |
-| ZP-7 | Record the clean set: 50 kept, 10 per spot | ZP-6, `<hf-org>` | Every attempt logged; `evaltool demos` shows 10 per spot; dataset card names the recorder, date and commit |
-| ZP-8 | Record the sloppy set: 50 episodes, about 10 per flaw tag, mixed across spots | ZP-7 | Same as ZP-7, plus tag counts |
-| ZP-9 | Run the 40 `quality` trials | MM-5, SP-4, SP-5 | Every row has a `video_ref`; both eval datasets on the Hub |
-| ZP-10 | Run the 60 `generalization` trials | ZP-9, SP-3, SP-5 | Same as ZP-9 |
-| ZP-11 | README: results table, "What failed and how I fixed it", GIF, 60–90 s video | MM-7, SP-8 | Every number links to a `results/` file |
+| ZP-1 · #1 | Open the setup PR; mark D1–D10 Accepted (or change them) in `decisions.md` | — | Setup PR merged; decisions updated |
+| ZP-2 · #2 | Label both power supplies with their measured voltage; build both arms; set motor IDs | parts on hand | Voltages on supplies, arm jacks and in NOTES.md; a photo per build stage in `media/build/` |
+| ZP-3 · #7 | Apply MM's v0.7.0 patch to `docs/setup.md` and `scripts/record.sh`; rename the clean dataset in the SOP | ZP-1 | `record.sh` passes `--dataset.no_stamp=true`; argument check passes with no arm connected |
+| ZP-4 · #9 | Calibrate both arms; check teleop | ZP-2 | Calibration files in `calibration/`; ports in `config.sh`; 10 clean picks in a row logged |
+| ZP-5 · #11 | Tape the base, cameras and bowl; mark and measure S1–S5; set the camera indices | ZP-4 | `media/scene_top.jpg`; every `__` in SOP §2–3 filled |
+| ZP-6 · #13 | SOP dry run: 5 practice episodes, replayed in the visualizer | ZP-3, ZP-5 | `_practice` dataset on the Hub; SOP v1 has no `__` left |
+| ZP-7 · #15 | Record the clean set: 50 kept, 10 per spot | ZP-6, `<hf-org>` | Every attempt logged; `evaltool demos` shows 10 per spot; dataset card names the recorder, date and commit |
+| ZP-8 · #16 | Record the sloppy set: 50 episodes, about 10 per flaw tag, mixed across spots | ZP-7 | Same as ZP-7, plus tag counts |
+| ZP-9 · #20 | Run the 40 `quality` trials | MM-5, SP-4, SP-5 | Every row has a `video_ref`; both eval datasets on the Hub |
+| ZP-10 · #21 | Run the 60 `generalization` trials | ZP-9, SP-3, SP-5 | Same as ZP-9 |
+| ZP-11 · #27 | README: results table, "What failed and how I fixed it", GIF, 60–90 s video | MM-7, SP-8 | Every number links to a `results/` file |
 
 ### MM: training and statistics (`ws:training-stats`)
 
 | ID | Task | Blocked by | Done when |
 |---|---|---|---|
-| MM-1 | Split `evaltool.py` into one module per owner (5.3) | setup PR | Same commands and output; tests pass; ZP and SP review |
-| MM-2 | Provenance: `report` writes the commit SHA, input-file hash and date; writer for `results/train/<run>.json`; `rescore` subcommand picks the 10 trials | MM-1 | Tests cover all three |
-| MM-3 | Update `scripts/train.sh` for v0.7.0 and Trackio; finish the argument check (it stalled while importing policies last time) | ZP-1 | Argument check passes; model card template updated |
-| MM-4 | Colab notebook: short ACT run on the public `lerobot/svla_so101_pickplace` | MM-2, MM-3 | Runs top to bottom on a fresh Colab; Trackio run exists; `act_pipeline_test` loads in LeRobot; training time per 1k steps recorded in `results/train/` |
-| MM-5 | Train `act_clean50`, then `act_sloppy50`, with the same config and seed | MM-4, ZP-7, ZP-8 | Config in `configs/`; one `results/train/` JSON per run; both models on the Hub |
-| MM-6 | Run P2's `demo-qc scan` on both datasets; compare its flags with the logged flaw tags | ZP-8, P2 M1 | Both `results/qc/` CSVs; comparison table made by a script |
-| MM-7 | `evaltool report` after each experiment; model cards filled from `results/` only | SP-6 (then SP-7) | `RESULTS.md` committed; model cards on the Hub |
-| MM-8 | Rescore 10 trials per experiment; report agreement with SP | SP-6 (then SP-7) | `rescore.csv` filled; agreement in `RESULTS.md` |
+| MM-1 · #6 | Split `evaltool.py` into one module per owner (5.3) | setup PR | Same commands and output; tests pass; ZP and SP review |
+| MM-2 · #10 | Provenance: `report` writes the commit SHA, input-file hash and date; writer for `results/train/<run>.json`; `rescore` subcommand picks the 10 trials | MM-1 | Tests cover all three |
+| MM-3 · #8 | Update `scripts/train.sh` for v0.7.0 and Trackio; finish the argument check (it stalled while importing policies last time) | ZP-1 | Argument check passes; model card template updated |
+| MM-4 · #12 | Colab notebook: short ACT run on the public `lerobot/svla_so101_pickplace` | MM-2, MM-3 | Runs top to bottom on a fresh Colab; Trackio run exists; `act_pipeline_test` loads in LeRobot; training time per 1k steps recorded in `results/train/` |
+| MM-5 · #18 | Train `act_clean50`, then `act_sloppy50`, with the same config and seed | MM-4, ZP-7, ZP-8 | Config in `configs/`; one `results/train/` JSON per run; both models on the Hub |
+| MM-6 · #19 | Run P2's `demo-qc scan` on both datasets; compare its flags with the logged flaw tags | ZP-8, P2 M1 | Both `results/qc/` CSVs; comparison table made by a script |
+| MM-7 · #25 | `evaltool report` after each experiment; model cards filled from `results/` only | SP-6 (then SP-7) | `RESULTS.md` committed; model cards on the Hub |
+| MM-8 · #24 | Rescore 10 trials per experiment; report agreement with SP | ZP-9, ZP-10 to rescore; SP-6, SP-7 for the agreement | `rescore.csv` filled; agreement in `RESULTS.md` |
 
 ### SP: protocol and analysis (`ws:protocol-analysis`)
 
 | ID | Task | Blocked by | Done when |
 |---|---|---|---|
-| SP-1 | Freeze the trial protocol: rubric (D5), safety stops, reset procedure, the time-limit rule (D10) | — | `eval_protocol.md` v1 with no open questions; D5 Accepted |
-| SP-2 | Scoring guide; pilot it on about 10 episodes of `lerobot/svla_so101_pickplace` | — | Final mode list in `failure_analysis.md`; rules for picking the first failure and timing `duration_s`; pilot notes (these are demos, so the pilot tests the procedure only) |
-| SP-3 | Design the generalization changes: exact lighting change and bowl move, written so ZP can repeat them | — | `decisions.md` entry; ZP confirms they can be set up |
-| SP-4 | Apply MM's v0.7.0 patch to `scripts/eval.sh` (`lerobot-rollout`) and check the eval dataset names | ZP-1, MM-4 | Argument check passes with `act_pipeline_test` and no arm connected |
-| SP-5 | Set the time limit from the clean set (D10); generate the `quality` and `generalization` schedules | MM-1, SP-1, SP-3, ZP-7 | `EVAL_EPISODE_TIME_S` set; rows committed to `trials.csv`; seed in the commit message |
-| SP-6 | Score the 40 `quality` trials from video | ZP-9 | Every row has `outcome`, `duration_s`, and `failure_mode` where needed; `report` runs with no errors |
-| SP-7 | Score the 60 `generalization` trials from video | ZP-10 | Same as SP-6 |
-| SP-8 | Failure analysis: fill `failure_analysis.md` from `RESULTS.md`; a GIF of each common mode in `media/gifs/` | MM-7, SP-7 | Each mode linked to evidence in `recording_log.csv` |
+| SP-1 · #3 | Freeze the trial protocol: rubric (D5), safety stops, reset procedure, the time-limit rule (D10) | — | `eval_protocol.md` v1 with no open questions; D5 Accepted |
+| SP-2 · #4 | Scoring guide; pilot it on about 10 episodes of `lerobot/svla_so101_pickplace` | — | Final mode list in `failure_analysis.md`; rules for picking the first failure and timing `duration_s`; pilot notes (these are demos, so the pilot tests the procedure only) |
+| SP-3 · #5 | Design the generalization changes: exact lighting change and bowl move, written so ZP can repeat them | — | `decisions.md` entry; ZP confirms they can be set up |
+| SP-4 · #14 | Apply MM's v0.7.0 patch to `scripts/eval.sh` (`lerobot-rollout`) and check the eval dataset names | ZP-1, MM-4 | Argument check passes with `act_pipeline_test` and no arm connected |
+| SP-5 · #17 | Set the time limit from the clean set (D10); generate the `quality` and `generalization` schedules | MM-1, SP-1, SP-3, ZP-7 | `EVAL_EPISODE_TIME_S` set; rows committed to `trials.csv`; seed in the commit message |
+| SP-6 · #22 | Score the 40 `quality` trials from video | ZP-9 | Every row has `outcome`, `duration_s`, and `failure_mode` where needed; `report` runs with no errors |
+| SP-7 · #23 | Score the 60 `generalization` trials from video | ZP-10 | Same as SP-6 |
+| SP-8 · #26 | Failure analysis: fill `failure_analysis.md` from `RESULTS.md`; a GIF of each common mode in `media/gifs/` | MM-7, SP-7 | Each mode linked to evidence in `recording_log.csv` |
 
 **Outside P1:** MM files an issue in `robot-demo-qc` for ZP's P2 workstream with what the
 demo-quality prototype found on `lerobot/svla_so101_pickplace` (only after asking MM).
