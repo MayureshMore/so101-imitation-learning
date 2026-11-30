@@ -13,7 +13,7 @@ from collections import Counter
 from itertools import combinations
 from pathlib import Path
 
-from common import fail, md_table, parse_float, parse_spot, pct, read_rows
+from common import fail, git_commit, md_table, parse_float, parse_spot, pct, read_rows, sha256_file, utc_now
 from schedule import KNOWN_MODES, OUTCOMES
 
 
@@ -113,6 +113,20 @@ def cmd_report(args: argparse.Namespace) -> None:
     ]
     if pending:
         out.append(f"**{pending} scheduled trials are not scored yet.**")
+
+    commit, dirty = git_commit()
+    out += [
+        "",
+        md_table(
+            ["Provenance", ""],
+            [
+                ["Code commit", f"`{commit}`" + (" (with uncommitted changes)" if dirty else "")],
+                ["Input file", f"`{args.trials_csv.as_posix()}`"],
+                ["Input SHA-256", f"`{sha256_file(args.trials_csv)}`"],
+                ["Generated (UTC)", utc_now()],
+            ],
+        ),
+    ]
 
     summary = []
     for (exp, cond), ts in groups.items():
