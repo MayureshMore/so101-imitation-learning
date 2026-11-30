@@ -27,8 +27,11 @@
 /media/gifs/                   @Shradhapujari
 
 # Shared files: every owner whose workstream uses them
-# evaltool.py: schedule (SP), report statistics (MM), demos summary (ZP)
+# eval/: the command line, shared helpers and tests are shared; each subcommand has one owner
 /eval/                         @MayureshMore @Shradhapujari @zeelpatel2
+/eval/schedule.py              @Shradhapujari
+/eval/stats.py                 @MayureshMore
+/eval/demos.py                 @zeelpatel2
 # config.sh: ports and cameras (ZP), training settings (MM), eval timing (SP)
 /scripts/config.sh             @zeelpatel2 @MayureshMore @Shradhapujari
 
