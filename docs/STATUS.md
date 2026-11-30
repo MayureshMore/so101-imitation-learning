@@ -16,7 +16,7 @@ The lead (ZP) updates this before each weekly sync. This first version was draft
 - Week 3 per the plan: ZP builds and calibrates the arms; MM splits `evaltool`, adds provenance and proves the Colab pipeline; SP freezes the protocol, writes the scoring guide and designs the generalization changes.
 
 ### Blockers
-- Team placeholders not filled: `<github-org>`, `<hf-org>`, `<wandb-team>`.
+- Team placeholders not filled: `<github-org>`. `<hf-org>` is `MSZ-Robotics` (D4); `<wandb-team>` isn't needed while D2 uses Trackio.
 - Decisions D1–D10 are proposed in plan v2 and wait for the lead.
 - ZP and SP have repo invitations with write access (sent 2026-11-29). `CODEOWNERS` review requests work once they accept.
 - Hardware state (parts, arms, power supplies): TODO, ZP to fill in.

@@ -84,9 +84,9 @@ change needs a PR reviewed by the lead and every owner who uses the interface.
 
 | Thing | Name | Written by |
 |---|---|---|
-| Clean / sloppy / practice dataset | `<hf-org>/so101_cube_to_bowl_clean`, `_sloppy`, `_practice` | ZP |
-| Model | `<hf-org>/act_clean50`, `<hf-org>/act_sloppy50`; pipeline test `<hf-org>/act_pipeline_test` | MM |
-| Eval dataset | `<hf-org>/eval_<experiment>_<condition>`, e.g. `eval_quality_clean50`, `eval_generalization_lighting` | ZP (during trials) |
+| Clean / sloppy / practice dataset | `MSZ-Robotics/so101_cube_to_bowl_clean`, `_sloppy`, `_practice` | ZP |
+| Model | `MSZ-Robotics/act_clean50`, `MSZ-Robotics/act_sloppy50`; pipeline test `MSZ-Robotics/act_pipeline_test` | MM |
+| Eval dataset | `MSZ-Robotics/eval_<experiment>_<condition>`, e.g. `eval_quality_clean50`, `eval_generalization_lighting` | ZP (during trials) |
 | Trackio run | `<initials>-<run>-s<seed>`, e.g. `mm-act_clean50-s1000` | MM |
 
 Record and rollout commands pass `--dataset.no_stamp=true`, so names on the Hub match exactly.
@@ -152,7 +152,7 @@ run ID and date.
 | ZP-4 · #9 | Calibrate both arms; check teleop | ZP-2 | Calibration files in `calibration/`; ports in `config.sh`; 10 clean picks in a row logged |
 | ZP-5 · #11 | Tape the base, cameras and bowl; mark and measure S1–S5; set the camera indices | ZP-4 | `media/scene_top.jpg`; every `__` in SOP §2–3 filled |
 | ZP-6 · #13 | SOP dry run: 5 practice episodes, replayed in the visualizer | ZP-3, ZP-5 | `_practice` dataset on the Hub; SOP v1 has no `__` left |
-| ZP-7 · #15 | Record the clean set: 50 kept, 10 per spot | ZP-6, `<hf-org>` | Every attempt logged; `evaltool demos` shows 10 per spot; dataset card names the recorder, date and commit |
+| ZP-7 · #15 | Record the clean set: 50 kept, 10 per spot | ZP-6, `MSZ-Robotics` membership | Every attempt logged; `evaltool demos` shows 10 per spot; dataset card names the recorder, date and commit |
 | ZP-8 · #16 | Record the sloppy set: 50 episodes, about 10 per flaw tag, mixed across spots | ZP-7 | Same as ZP-7, plus tag counts |
 | ZP-9 · #20 | Run the 40 `quality` trials | MM-5, SP-4, SP-5 | Every row has a `video_ref`; both eval datasets on the Hub |
 | ZP-10 · #21 | Run the 60 `generalization` trials | ZP-9, SP-3, SP-5 | Same as ZP-9 |
