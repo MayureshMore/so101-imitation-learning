@@ -11,6 +11,7 @@ Examples:
   python eval/evaltool.py report results/trials.csv --out results/RESULTS.md
   python eval/evaltool.py demos results/recording_log.csv
 """
+
 from __future__ import annotations
 
 import argparse
@@ -23,15 +24,25 @@ from collections import Counter
 from itertools import combinations
 from pathlib import Path
 
-TRIAL_FIELDS = ["order", "experiment", "condition", "trial", "spot", "outcome",
-                "failure_mode", "duration_s", "video_ref", "notes"]
+TRIAL_FIELDS = [
+    "order",
+    "experiment",
+    "condition",
+    "trial",
+    "spot",
+    "outcome",
+    "failure_mode",
+    "duration_s",
+    "video_ref",
+    "notes",
+]
 OUTCOMES = ("success", "partial", "fail")
-KNOWN_MODES = ("missed_grasp", "dropped_cube", "hesitation", "wrong_spot",
-               "no_return_home", "other")
+KNOWN_MODES = ("missed_grasp", "dropped_cube", "hesitation", "wrong_spot", "no_return_home", "other")
 LOG_FIELDS = ["dataset", "episode", "spot", "kept", "flaws", "duration_s", "notes"]
 
 
 # ---------------------------------------------------------------------------- helpers
+
 
 def read_rows(path: Path) -> tuple[list[str], list[tuple[int, dict[str, str]]]]:
     """Return (header, [(line_number, row)]) with whitespace stripped from every value."""
@@ -41,8 +52,11 @@ def read_rows(path: Path) -> tuple[list[str], list[tuple[int, dict[str, str]]]]:
         reader = csv.DictReader(f)
         rows = []
         for row in reader:
-            clean = {k.strip(): (v or "").strip() for k, v in row.items()
-                     if k is not None and isinstance(v, (str, type(None)))}
+            clean = {
+                k.strip(): (v or "").strip()
+                for k, v in row.items()
+                if k is not None and isinstance(v, (str, type(None)))
+            }
             if any(clean.values()):
                 rows.append((reader.line_num, clean))
         return [h.strip() for h in (reader.fieldnames or [])], rows
@@ -93,8 +107,7 @@ def pct(x: float) -> str:
 
 
 def md_table(headers: list[str], rows: list[list[object]]) -> str:
-    lines = ["| " + " | ".join(headers) + " |",
-             "|" + "|".join("---" for _ in headers) + "|"]
+    lines = ["| " + " | ".join(headers) + " |", "|" + "|".join("---" for _ in headers) + "|"]
     lines += ["| " + " | ".join(str(c) for c in row) + " |" for row in rows]
     return "\n".join(lines)
 
@@ -107,10 +120,15 @@ def fail(messages: list[str]) -> None:
 
 # ---------------------------------------------------------------------------- schedule
 
+
 def cmd_schedule(args: argparse.Namespace) -> None:
     if args.trials % args.spots:
-        fail([f"--trials {args.trials} is not a multiple of --spots {args.spots}; "
-              "each spot must get the same number of trials"])
+        fail(
+            [
+                f"--trials {args.trials} is not a multiple of --spots {args.spots}; "
+                "each spot must get the same number of trials"
+            ]
+        )
     if len(set(args.conditions)) != len(args.conditions):
         fail(["--conditions has a duplicate name"])
 
@@ -122,11 +140,14 @@ def cmd_schedule(args: argparse.Namespace) -> None:
         taken = {(r["experiment"], r["condition"]) for _, r in existing}
         clash = [c for c in args.conditions if (args.experiment, c) in taken]
         if clash:
-            fail([f"{args.append} already has trials for experiment '{args.experiment}', "
-                  f"condition(s) {', '.join(clash)}. Use a new condition name or edit the file."])
+            fail(
+                [
+                    f"{args.append} already has trials for experiment '{args.experiment}', "
+                    f"condition(s) {', '.join(clash)}. Use a new condition name or edit the file."
+                ]
+            )
 
-    start = 1 + max((int(r["order"]) for _, r in existing if r.get("order", "").isdigit()),
-                    default=0)
+    start = 1 + max((int(r["order"]) for _, r in existing if r.get("order", "").isdigit()), default=0)
     rng = random.Random(args.seed)
     rounds = args.trials // args.spots
     trial_no = {c: 0 for c in args.conditions}
@@ -141,8 +162,15 @@ def cmd_schedule(args: argparse.Namespace) -> None:
             blocks.append((cond, spots))
             for spot in spots:
                 trial_no[cond] += 1
-                rows.append({"order": start + len(rows), "experiment": args.experiment,
-                             "condition": cond, "trial": trial_no[cond], "spot": spot})
+                rows.append(
+                    {
+                        "order": start + len(rows),
+                        "experiment": args.experiment,
+                        "condition": cond,
+                        "trial": trial_no[cond],
+                        "spot": spot,
+                    }
+                )
 
     if args.append:
         new_file = not existing and (not args.append.exists() or args.append.stat().st_size == 0)
@@ -158,29 +186,34 @@ def cmd_schedule(args: argparse.Namespace) -> None:
         writer.writerows(rows)
 
     out = sys.stderr if not args.append else sys.stdout
-    print(f"\nRun order for experiment '{args.experiment}' (seed {args.seed}), "
-          f"{len(rows)} trials in {len(blocks)} blocks:", file=out)
+    print(
+        f"\nRun order for experiment '{args.experiment}' (seed {args.seed}), "
+        f"{len(rows)} trials in {len(blocks)} blocks:",
+        file=out,
+    )
     o = start
     for i, (cond, spots) in enumerate(blocks, 1):
         spot_text = " ".join(f"S{s}" for s in spots)
-        print(f"  block {i:>2}  {cond:<14} {spot_text}   (order {o}-{o + len(spots) - 1})",
-              file=out)
+        print(f"  block {i:>2}  {cond:<14} {spot_text}   (order {o}-{o + len(spots) - 1})", file=out)
         o += len(spots)
-    print(f"\nEach block is one `scripts/eval.sh <policy> <eval_name> {args.spots}` call "
-          "(two back-to-back blocks of the same condition can be one call). "
-          "Add --resume=true from a condition's second call onward.", file=out)
+    print(
+        f"\nEach block is one `scripts/eval.sh <policy> <eval_name> {args.spots}` call "
+        "(two back-to-back blocks of the same condition can be one call). "
+        "Add --resume=true from a condition's second call onward.",
+        file=out,
+    )
     if args.append:
         print(f"Appended {len(rows)} rows to {args.append}.", file=out)
 
 
 # ---------------------------------------------------------------------------- report
 
+
 def load_trials(path: Path) -> tuple[list[dict], int, list[str]]:
     header, raw = read_rows(path)
     if not raw:
         fail([f"{path} has no trial rows"])
-    missing = [f for f in ("experiment", "condition", "trial", "spot", "outcome",
-                           "failure_mode") if f not in header]
+    missing = [f for f in ("experiment", "condition", "trial", "spot", "outcome", "failure_mode") if f not in header]
     if missing:
         fail([f"{path} is missing column(s): {', '.join(missing)}"])
 
@@ -211,9 +244,16 @@ def load_trials(path: Path) -> tuple[list[dict], int, list[str]]:
         if key in seen:
             errors.append(f"{where}: duplicate trial {key} (first seen on line {seen[key]})")
         seen[key] = line
-        trials.append({"experiment": r["experiment"], "condition": r["condition"],
-                       "spot": spot, "outcome": outcome, "mode": mode,
-                       "duration": parse_float(r.get("duration_s", ""))})
+        trials.append(
+            {
+                "experiment": r["experiment"],
+                "condition": r["condition"],
+                "spot": spot,
+                "outcome": outcome,
+                "mode": mode,
+                "duration": parse_float(r.get("duration_s", "")),
+            }
+        )
     if errors:
         fail(errors)
     return trials, pending, warnings
@@ -233,9 +273,11 @@ def cmd_report(args: argparse.Namespace) -> None:
     extra_modes = sorted({t["mode"] for t in trials if t["mode"]} - set(KNOWN_MODES))
     modes = list(KNOWN_MODES) + extra_modes
 
-    out = ["# Results", "",
-           f"Generated by `eval/evaltool.py report` from `{args.trials_csv.as_posix()}`. "
-           f"{len(trials)} scored trials."]
+    out = [
+        "# Results",
+        "",
+        f"Generated by `eval/evaltool.py report` from `{args.trials_csv.as_posix()}`. {len(trials)} scored trials.",
+    ]
     if pending:
         out.append(f"**{pending} scheduled trials are not scored yet.**")
 
@@ -245,13 +287,38 @@ def cmd_report(args: argparse.Namespace) -> None:
         n, k = len(ts), c["success"]
         lo, hi = wilson(k, n)
         times = [t["duration"] for t in ts if t["outcome"] == "success" and t["duration"] is not None]
-        summary.append([exp, cond, n, k, c["partial"], c["fail"],
-                        f"{pct(k / n)} ({pct(lo)}–{pct(hi)})",
-                        f"{statistics.median(times):.1f}" if times else "–"])
-    out += ["", "## Summary", "",
-            md_table(["Experiment", "Condition", "Trials", "Success", "Partial", "Fail",
-                      "Success rate (95% CI)", "Median time, successes (s)"], summary),
-            "", "The 95% interval is a Wilson score interval. With 20 trials it is wide; that is expected."]
+        summary.append(
+            [
+                exp,
+                cond,
+                n,
+                k,
+                c["partial"],
+                c["fail"],
+                f"{pct(k / n)} ({pct(lo)}–{pct(hi)})",
+                f"{statistics.median(times):.1f}" if times else "–",
+            ]
+        )
+    out += [
+        "",
+        "## Summary",
+        "",
+        md_table(
+            [
+                "Experiment",
+                "Condition",
+                "Trials",
+                "Success",
+                "Partial",
+                "Fail",
+                "Success rate (95% CI)",
+                "Median time, successes (s)",
+            ],
+            summary,
+        ),
+        "",
+        "The 95% interval is a Wilson score interval. With 20 trials it is wide; that is expected.",
+    ]
 
     by_spot = []
     for (exp, cond), ts in groups.items():
@@ -260,15 +327,23 @@ def cmd_report(args: argparse.Namespace) -> None:
             at = [t for t in ts if t["spot"] == s]
             cells.append(f"{sum(t['outcome'] == 'success' for t in at)}/{len(at)}" if at else "–")
         by_spot.append([exp, cond, *cells])
-    out += ["", "## Success by cube spot", "",
-            md_table(["Experiment", "Condition", *[f"S{s}" for s in spots]], by_spot)]
+    out += [
+        "",
+        "## Success by cube spot",
+        "",
+        md_table(["Experiment", "Condition", *[f"S{s}" for s in spots]], by_spot),
+    ]
 
     mode_rows = []
     for (exp, cond), ts in groups.items():
         c = Counter(t["mode"] for t in ts if t["outcome"] != "success")
         mode_rows.append([exp, cond, *[c[m] for m in modes], sum(c.values())])
-    out += ["", "## Failure modes (partial and fail trials)", "",
-            md_table(["Experiment", "Condition", *modes, "Total"], mode_rows)]
+    out += [
+        "",
+        "## Failure modes (partial and fail trials)",
+        "",
+        md_table(["Experiment", "Condition", *modes, "Total"], mode_rows),
+    ]
 
     comparisons = []
     experiments = list(dict.fromkeys(exp for exp, _ in groups))
@@ -280,14 +355,19 @@ def cmd_report(args: argparse.Namespace) -> None:
             kb = sum(t["outcome"] == "success" for t in tb)
             na, nb = len(ta), len(tb)
             p = fisher_exact(ka, na - ka, kb, nb - kb)
-            comparisons.append([exp, a, b, f"{ka}/{na}", f"{kb}/{nb}",
-                                f"{100 * (ka / na - kb / nb):+.0f}", f"{p:.3f}"])
+            comparisons.append([exp, a, b, f"{ka}/{na}", f"{kb}/{nb}", f"{100 * (ka / na - kb / nb):+.0f}", f"{p:.3f}"])
     if comparisons:
-        out += ["", "## Comparisons", "",
-                md_table(["Experiment", "A", "B", "A success", "B success",
-                          "Difference (points)", "Fisher exact p"], comparisons),
-                "", "p is a two-sided Fisher exact test on success vs. not success. "
-                "Treat p ≥ 0.05 as a trend, not a result. See docs/eval_protocol.md."]
+        out += [
+            "",
+            "## Comparisons",
+            "",
+            md_table(
+                ["Experiment", "A", "B", "A success", "B success", "Difference (points)", "Fisher exact p"], comparisons
+            ),
+            "",
+            "p is a two-sided Fisher exact test on success vs. not success. "
+            "Treat p ≥ 0.05 as a trend, not a result. See docs/eval_protocol.md.",
+        ]
 
     text = "\n".join(out) + "\n"
     if args.out:
@@ -298,6 +378,7 @@ def cmd_report(args: argparse.Namespace) -> None:
 
 
 # ---------------------------------------------------------------------------- demos
+
 
 def cmd_demos(args: argparse.Namespace) -> None:
     header, raw = read_rows(args.log_csv)
@@ -322,19 +403,20 @@ def cmd_demos(args: argparse.Namespace) -> None:
     out = ["# Recording log summary", ""]
     for name, rows in datasets.items():
         is_kept = [r["kept"].lower() in ("yes", "y", "true", "1", "kept") for r in rows]
-        kept = [r for r, k in zip(rows, is_kept) if k]
-        redo = [r for r, k in zip(rows, is_kept) if not k]
+        kept = [r for r, k in zip(rows, is_kept, strict=True) if k]
+        redo = [r for r, k in zip(rows, is_kept, strict=True) if not k]
         spot_counts = Counter(r["_spot"] for r in kept)
         spots = sorted(set(spot_counts) | {r["_spot"] for r in rows})
         flaws = Counter(tag.strip() for r in kept for tag in r.get("flaws", "").split(";") if tag.strip())
         redo_reasons = Counter(r.get("notes", "") or "(no reason given)" for r in redo)
         times = [t for t in (parse_float(r.get("duration_s", "")) for r in kept) if t is not None]
 
-        out += [f"## {name}", "",
-                f"- Kept episodes: **{len(kept)}**, re-recorded attempts: **{len(redo)}**"]
+        out += [f"## {name}", "", f"- Kept episodes: **{len(kept)}**, re-recorded attempts: **{len(redo)}**"]
         if times:
-            out.append(f"- Episode time (kept): median {statistics.median(times):.1f} s, "
-                       f"range {min(times):.1f}–{max(times):.1f} s")
+            out.append(
+                f"- Episode time (kept): median {statistics.median(times):.1f} s, "
+                f"range {min(times):.1f}–{max(times):.1f} s"
+            )
         out += ["", md_table([f"S{s}" for s in spots], [[spot_counts[s] for s in spots]])]
         if spot_counts and max(spot_counts.values()) - min(spot_counts[s] for s in spots) > 1:
             out.append("\n**Spots are unevenly covered.** Record more at the low spots before training.")
@@ -348,9 +430,9 @@ def cmd_demos(args: argparse.Namespace) -> None:
 
 # ---------------------------------------------------------------------------- main
 
+
 def main(argv: list[str] | None = None) -> None:
-    parser = argparse.ArgumentParser(description=__doc__,
-                                     formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = parser.add_subparsers(dest="command", required=True)
 
     s = sub.add_parser("schedule", help="create a balanced, randomised trial order")
