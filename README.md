@@ -16,7 +16,7 @@ deliberately sloppy demos succeeded in **X/20** (Fisher exact p = X).
 | Sloppy dataset (50 episodes) | [hf.co/datasets/HF_USER/so101_cube_to_bowl_sloppy](https://huggingface.co/datasets/HF_USER/so101_cube_to_bowl_sloppy) |
 | Trained ACT model | [hf.co/HF_USER/act_clean50](https://huggingface.co/HF_USER/act_clean50) |
 | Video (60–90 s) | _link_ |
-| Training curves | _W&B link_ |
+| Training curves | _Trackio Space link_ |
 
 ## Results
 
@@ -68,7 +68,7 @@ python eval/evaltool.py report results/trials.csv --out results/RESULTS.md
 ```
 
 Build and calibration steps are in [docs/setup.md](docs/setup.md).
-LeRobot version used: `X` (commit `X`).
+LeRobot version used: `v0.7.0` (commit `410c095e`).
 
 ## Repo layout
 
@@ -79,7 +79,7 @@ LeRobot version used: `X` (commit `X`).
 | [docs/eval_protocol.md](docs/eval_protocol.md) | Scoring rubric, trial schedule, experiments, statistics |
 | [docs/failure_analysis.md](docs/failure_analysis.md) | Failure taxonomy and analysis |
 | [docs/model_card.md](docs/model_card.md) | Template for the Hugging Face model card |
-| [scripts/](scripts) | Wrappers around `lerobot-teleoperate`, `lerobot-record` and `lerobot-train` |
+| [scripts/](scripts) | Wrappers around `lerobot-teleoperate`, `lerobot-record`, `lerobot-train` and `lerobot-rollout` |
 | [eval/evaltool.py](eval/evaltool.py) | Schedules trials, scores them, writes the results tables (stdlib only) |
 | [results/](results) | `trials.csv` (one row per trial), `recording_log.csv` (one row per demo), `RESULTS.md` |
 | [configs/](configs) | The `train_config.json` saved by each training run |

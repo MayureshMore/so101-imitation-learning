@@ -31,19 +31,20 @@ rubric. Protocol and raw trial data: GITHUB_REPO_URL.
 | | |
 |---|---|
 | Dataset | [HF_USER/so101_cube_to_bowl](https://huggingface.co/datasets/HF_USER/so101_cube_to_bowl), 50 episodes, wrist + front camera |
-| Policy | ACT, LeRobot X (commit X) |
+| Policy | ACT, LeRobot v0.7.0 (commit 410c095e) |
 | Steps / batch size | X / X |
 | Chunk size | X |
 | Hardware | X GPU, X hours |
-| Training curves | W&B link |
+| Training curves | Trackio Space link |
 
 ## Use
 
 ```bash
-lerobot-record --robot.type=so101_follower --robot.port=<port> --robot.id=<id> \
+lerobot-rollout --strategy.type=episodic --policy.path=HF_USER/act_clean50 \
+  --robot.type=so101_follower --robot.port=<port> --robot.id=<id> \
   --robot.cameras="<same camera names and resolution as training>" \
-  --dataset.repo_id=<user>/eval_act_clean50 --dataset.single_task="Put the cube in the bowl" \
-  --policy.path=HF_USER/act_clean50
+  --dataset.repo_id=<user>/eval_act_clean50 --dataset.no_stamp=true \
+  --dataset.num_episodes=20 --dataset.single_task="Put the cube in the bowl"
 ```
 
 ## Limitations

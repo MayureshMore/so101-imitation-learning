@@ -7,6 +7,9 @@
 #   scripts/record.sh so101_cube_to_bowl 20 --resume=true   # add to an existing dataset
 #
 # Keys while recording:  →  end the episode early   ←  re-record it   Esc  stop and save
+#
+# --dataset.no_stamp=true keeps the name exactly as given. Without it, LeRobot 0.7 appends a
+# date-time tag to every new dataset, which breaks --resume=true and the names train.sh expects.
 set -euo pipefail
 source "$(dirname "$0")/config.sh"
 require HF_USER FOLLOWER_PORT LEADER_PORT
@@ -25,6 +28,7 @@ run lerobot-record \
   --teleop.id="$LEADER_ID" \
   --display_data=true \
   --dataset.repo_id="$HF_USER/$name" \
+  --dataset.no_stamp=true \
   --dataset.num_episodes="$episodes" \
   --dataset.single_task="$TASK" \
   --dataset.episode_time_s="$EPISODE_TIME_S" \

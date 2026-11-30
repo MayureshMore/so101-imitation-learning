@@ -1,8 +1,8 @@
 # Shared settings for every script in this folder. The other scripts source this file;
 # you don't run it yourself. Edit the values below once per machine.
 #
-# LeRobot renames flags between versions. If a script fails on a flag, check
-# `lerobot-record --help` and fix it in the script, then note the change in NOTES.md.
+# Checked against LeRobot v0.7.0. LeRobot renames flags between versions. If a script fails
+# on a flag, check `<command> --help`, fix it in the script and note the change in NOTES.md.
 
 # --- Hugging Face -------------------------------------------------------------
 HF_USER="${HF_USER:-CHANGE_ME}"                 # your Hugging Face username
@@ -28,6 +28,8 @@ EVAL_EPISODE_TIME_S="${EVAL_EPISODE_TIME_S:-30}"  # time limit for one evaluatio
 
 # --- Training -----------------------------------------------------------------
 DEVICE="${DEVICE:-cuda}"                        # cuda on Colab/Kaggle, mps on Apple silicon
+TRACKIO_PROJECT="${TRACKIO_PROJECT:-so101-imitation-learning}"
+TRACKIO_SPACE="${TRACKIO_SPACE:-}"              # optional HF Space for public curves, e.g. you/so101-training
 
 CAMERAS="{ wrist: {type: opencv, index_or_path: ${WRIST_CAM}, width: ${CAM_W}, height: ${CAM_H}, fps: ${CAM_FPS}}, front: {type: opencv, index_or_path: ${FRONT_CAM}, width: ${CAM_W}, height: ${CAM_H}, fps: ${CAM_FPS}}}"
 

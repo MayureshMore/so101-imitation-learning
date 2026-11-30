@@ -20,15 +20,31 @@ it as `media/build/NN_<stage>.jpg` for the README.
 
 ## 2. Install LeRobot
 
-Install it from source, in its own folder, not inside this repo:
+Install it from source, in its own folder, not inside this repo. Check out a release tag,
+not `main`, so the flags don't change under you partway through the project. This repo's
+scripts are checked against **v0.7.0**, which needs Python 3.12 or newer.
 
 ```bash
-conda create -y -n lerobot python=3.10   # use the Python version the LeRobot README asks for
+conda create -y -n lerobot python=3.12
 conda activate lerobot
-conda install -y ffmpeg -c conda-forge
+conda install -y -c conda-forge ffmpeg
 git clone https://github.com/huggingface/lerobot.git ~/lerobot
-cd ~/lerobot && pip install -e ".[feetech]"
+cd ~/lerobot && git checkout v0.7.0
+pip install -e ".[feetech,core_scripts,training,diffusion]"
 ```
+
+Since 0.7 the base install is minimal, so the extras matter. `feetech` is the SO-101 motor
+SDK, `core_scripts` is needed by record/teleoperate/calibrate (datasets, keyboard input,
+visualiser), `training` is needed by `lerobot-train`, and `diffusion` is the Diffusion Policy
+for the week-6 comparison. For SmolVLA, add `smolvla`.
+
+What changed in 0.7 compared with older guides:
+
+| Older guides | LeRobot 0.7 |
+|---|---|
+| `lerobot-record --policy.path=...` to evaluate | `lerobot-rollout --strategy.type=episodic ...` (`scripts/eval.sh`) |
+| `--wandb.enable=true` | `--trackio.enable=true`, optionally `--trackio.space_id=<user>/<space>` (`scripts/train.sh`) |
+| Dataset name used as given | A date-time tag is added unless you pass `--dataset.no_stamp=true` (the scripts pass it) |
 
 Log the exact version, because results depend on it:
 
@@ -37,11 +53,11 @@ pip show lerobot | head -2
 git -C ~/lerobot rev-parse --short HEAD
 ```
 
-Log in to Hugging Face with a **write** token and to Weights & Biases:
+Log in to Hugging Face with a **write** token. Trackio uses the same login, so there is no
+separate tracking account:
 
 ```bash
-hf auth login        # older versions: huggingface-cli login
-wandb login
+hf auth login
 ```
 
 ## 3. Find the ports

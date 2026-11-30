@@ -5,7 +5,7 @@ Commit at least 3 times a week, so the history shows the work over time.
 ## Week 3: build and calibrate ([setup.md](docs/setup.md))
 - [ ] Label both power supplies and arm jacks with their voltage
 - [ ] Assemble both arms, with a photo at each stage in `media/build/`
-- [ ] Install LeRobot + Feetech SDK; record the version in NOTES.md
+- [x] Install LeRobot v0.7.0 + Feetech SDK in the `lerobot` conda env; record the version in NOTES.md
 - [ ] Find the ports; set motor IDs on the follower, then the leader
 - [ ] Calibrate both arms (`zeel_follower`, `zeel_leader`); copy the files to `calibration/`
 - [ ] Find the camera indices; fill in `scripts/config.sh`
@@ -21,7 +21,7 @@ Commit at least 3 times a week, so the history shows the work over time.
 - [ ] Confirm both datasets are on the Hub
 
 ## Week 5: train and evaluate ([eval_protocol.md](docs/eval_protocol.md))
-- [ ] Train `act_clean50` with W&B logging; save `train_config.json` to `configs/`
+- [ ] Train `act_clean50` with Trackio logging (set `TRACKIO_SPACE` for a public link); save `train_config.json` to `configs/`
 - [ ] Train `act_sloppy50` with the same settings (needed in week 6, and it can train meanwhile)
 - [ ] Schedule the `quality` experiment; run 20 trials of `act_clean50`, saving every video
 - [ ] Push the model with a model card ([template](docs/model_card.md)) that states the success rate
