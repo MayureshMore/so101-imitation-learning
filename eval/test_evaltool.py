@@ -1,4 +1,5 @@
 """Tests for evaltool.py. Run with: python -m unittest discover eval"""
+
 import contextlib
 import csv
 import io
@@ -35,8 +36,7 @@ class StatsTest(unittest.TestCase):
     def test_fisher_exact(self):
         self.assertAlmostEqual(evaltool.fisher_exact(10, 0, 0, 10), 2 / math.comb(20, 10))
         self.assertAlmostEqual(evaltool.fisher_exact(14, 6, 9, 11), 0.2003, places=3)
-        self.assertAlmostEqual(evaltool.fisher_exact(14, 6, 9, 11),
-                               evaltool.fisher_exact(9, 11, 14, 6))
+        self.assertAlmostEqual(evaltool.fisher_exact(14, 6, 9, 11), evaltool.fisher_exact(9, 11, 14, 6))
         self.assertEqual(evaltool.fisher_exact(10, 10, 10, 10), 1.0)
 
 
@@ -53,8 +53,18 @@ class ScheduleTest(unittest.TestCase):
             return list(csv.DictReader(f))
 
     def test_balanced_and_counterbalanced(self):
-        code, _, err = run("schedule", "--experiment", "quality", "--conditions", "clean50",
-                           "sloppy50", "--seed", "1", "--append", str(self.csv))
+        code, _, err = run(
+            "schedule",
+            "--experiment",
+            "quality",
+            "--conditions",
+            "clean50",
+            "sloppy50",
+            "--seed",
+            "1",
+            "--append",
+            str(self.csv),
+        )
         self.assertEqual(code, 0, err)
         rows = self.rows()
         self.assertEqual(len(rows), 40)
@@ -66,14 +76,11 @@ class ScheduleTest(unittest.TestCase):
         self.assertEqual([int(r["order"]) for r in rows], list(range(1, 41)))
 
     def test_append_continues_order_and_refuses_duplicates(self):
-        run("schedule", "--experiment", "quality", "--conditions", "clean50",
-            "--append", str(self.csv))
-        code, _, _ = run("schedule", "--experiment", "data_scale", "--conditions", "clean10",
-                         "--append", str(self.csv))
+        run("schedule", "--experiment", "quality", "--conditions", "clean50", "--append", str(self.csv))
+        code, _, _ = run("schedule", "--experiment", "data_scale", "--conditions", "clean10", "--append", str(self.csv))
         self.assertEqual(code, 0)
         self.assertEqual(int(self.rows()[-1]["order"]), 40)
-        code, _, err = run("schedule", "--experiment", "quality", "--conditions", "clean50",
-                           "--append", str(self.csv))
+        code, _, err = run("schedule", "--experiment", "quality", "--conditions", "clean50", "--append", str(self.csv))
         self.assertEqual(code, 1)
         self.assertIn("already has trials", err)
 
@@ -94,16 +101,32 @@ class ReportTest(unittest.TestCase):
         return tmp.name
 
     def trial(self, cond, n, spot, outcome, mode=""):
-        return {"order": n, "experiment": "quality", "condition": cond, "trial": n,
-                "spot": spot, "outcome": outcome, "failure_mode": mode}
+        return {
+            "order": n,
+            "experiment": "quality",
+            "condition": cond,
+            "trial": n,
+            "spot": spot,
+            "outcome": outcome,
+            "failure_mode": mode,
+        }
 
     def test_report_tables(self):
         rows = [self.trial("clean50", i, i % 5 + 1, "success") for i in range(1, 15)]
         rows += [self.trial("clean50", i, i % 5 + 1, "fail", "missed_grasp") for i in range(15, 21)]
         rows += [self.trial("sloppy50", i, i % 5 + 1, "success") for i in range(1, 10)]
         rows += [self.trial("sloppy50", i, i % 5 + 1, "partial", "hesitation") for i in range(10, 21)]
-        rows.append({"order": 99, "experiment": "quality", "condition": "sloppy50", "trial": 99,
-                     "spot": 1, "outcome": "", "failure_mode": ""})
+        rows.append(
+            {
+                "order": 99,
+                "experiment": "quality",
+                "condition": "sloppy50",
+                "trial": 99,
+                "spot": 1,
+                "outcome": "",
+                "failure_mode": "",
+            }
+        )
         code, out, err = run("report", self.write(rows))
         self.assertEqual(code, 0, err)
         self.assertIn("| quality | clean50 | 20 | 14 | 0 | 6 | 70% (48%–85%) |", out)
@@ -127,9 +150,16 @@ class DemosTest(unittest.TestCase):
             w = csv.DictWriter(f, fieldnames=evaltool.LOG_FIELDS)
             w.writeheader()
             for ep in range(10):
-                w.writerow({"dataset": "sloppy", "episode": ep, "spot": ep % 5 + 1, "kept": "yes",
-                            "flaws": "hesitation;regrasp" if ep < 3 else "uneven_speed",
-                            "duration_s": 10 + ep})
+                w.writerow(
+                    {
+                        "dataset": "sloppy",
+                        "episode": ep,
+                        "spot": ep % 5 + 1,
+                        "kept": "yes",
+                        "flaws": "hesitation;regrasp" if ep < 3 else "uneven_speed",
+                        "duration_s": 10 + ep,
+                    }
+                )
             w.writerow({"dataset": "sloppy", "spot": "S1", "kept": "redo", "notes": "knocked cube"})
         self.addCleanup(Path(f.name).unlink)
         code, out, err = run("demos", f.name)
