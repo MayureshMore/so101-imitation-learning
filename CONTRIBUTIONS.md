@@ -39,6 +39,10 @@ Entries say when someone worked inside another person's workstream.
   `demos` command to `eval/demos.py` (ZP's workstream), the statistics and `report` to
   `eval/stats.py`, and shared helpers to `eval/common.py`. Output checked identical on 21
   command cases.
+- **2026-11-30, provenance for results (#10).** `report` now starts with a provenance table
+  (code commit, input SHA-256, UTC time); new `train-record` command writes
+  `results/train/<run>.json`; new `rescore` command picks trials for the blind second scorer
+  (D8). Shared provenance helpers added to `eval/common.py`. 11 new tests.
 - **2026-11-29, not yet committed:** an audit of the scripts against LeRobot v0.7.0, and a
   prototype demo-quality checker that belongs to P2. Both are described in `docs/handoff.md`
   and go to their owners through issues.

@@ -114,14 +114,20 @@ Record and rollout commands pass `--dataset.no_stamp=true`, so names on the Hub 
 | `video_ref` (`eval_<experiment>_<condition>#<episode>`), `notes` for safety stops or redos | ZP | during the session |
 | `outcome`, `failure_mode`, `duration_s` | SP, from the video | after the session |
 
-**`rescore.csv`** (new): MM's second scores, with columns `order, outcome, failure_mode, notes`.
-`evaltool` picks the 10 trials per experiment with a fixed seed. MM fills it without opening
-SP's columns.
+**`rescore.csv`** (new): MM's second scores, with columns `order, experiment, video_ref, outcome,
+failure_mode, notes`. `evaltool rescore` picks the 10 trials per experiment with a fixed seed,
+using only the run order, and fills in `order`, `experiment` and `video_ref`. The video reference
+is copied in so MM never has to open `trials.csv` and see SP's scores. (Changed in #10; the first
+version of this plan had only `order, outcome, failure_mode, notes`.)
 
-**`RESULTS.md`**: written only by `evaltool report`, never by hand.
+**`RESULTS.md`**: written only by `evaltool report`, never by hand. It starts with a provenance
+table: code commit (flagged if there were uncommitted changes), input file and its SHA-256, and
+the UTC time.
 
-**`train/<run>.json`** (new; MM): `commit`, `config_path`, `seed`, `dataset_repo_id`,
-`dataset_revision`, `policy_repo_id`, `trackio_run`, `steps`, `date`, `ran_by`.
+**`train/<run>.json`** (new; MM): written by `evaltool train-record`. Fields: `run`, `commit`,
+`uncommitted_changes`, `config_path`, `seed`, `dataset_repo_id`, `dataset_revision`,
+`policy_repo_id`, `trackio_run`, `steps`, `date`, `ran_by`, and `extra` for other measured
+values, such as training time per 1k steps. The commit and date are filled in automatically.
 
 **`qc/<dataset>.csv`** (new; MM): P2's `demo-qc scan <repo_id>` output, unchanged. Its columns
 are fixed by `robot-demo-qc/README.md`; P1 never adds columns.
