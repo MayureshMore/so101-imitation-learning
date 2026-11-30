@@ -17,6 +17,7 @@
 # MM: training pipeline (ACT on Colab), statistics, P2 QC on P1 data
 /scripts/train.sh              @MayureshMore
 /scripts/check_train_args.py   @MayureshMore
+/notebooks/                    @MayureshMore
 /configs/                      @MayureshMore
 /docs/model_card.md            @MayureshMore
 
