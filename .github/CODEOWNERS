@@ -31,6 +31,8 @@
 /eval/                         @MayureshMore @Shradhapujari @zeelpatel2
 /eval/schedule.py              @Shradhapujari
 /eval/stats.py                 @MayureshMore
+/eval/rescore.py               @MayureshMore
+/eval/train_record.py          @MayureshMore
 /eval/demos.py                 @zeelpatel2
 # config.sh: ports and cameras (ZP), training settings (MM), eval timing (SP)
 /scripts/config.sh             @zeelpatel2 @MayureshMore @Shradhapujari
