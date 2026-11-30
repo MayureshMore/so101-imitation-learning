@@ -1,25 +1,45 @@
 # Training outputs and logs (models and datasets live on the Hugging Face Hub)
 outputs/
 wandb/
+trackio/
 *.safetensors
 *.pt
+*.pth
 *.ckpt
+*.bin
+*.onnx
+
+# Datasets: never in git, they go to the Hub
+data/
+datasets/
+*.parquet
+*.arrow
+*.h5
+*.hdf5
+*.npz
 
 # Large media: keep build photos and the README GIF, put full videos on the Hub or YouTube
 *.mp4
 *.mov
+*.avi
+*.mkv
+*.webm
 !media/gifs/*.gif
 
 # Python
 __pycache__/
 *.pyc
 .ipynb_checkpoints/
+.venv/
+.ruff_cache/
 
 # OS / editor
 .DS_Store
 .vscode/
 .idea/
 
-# Secrets
+# Secrets: keep names in .env.example, values in .env
 .env
+.env.*
+!.env.example
 *.token
