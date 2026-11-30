@@ -17,13 +17,14 @@ no choice yet), **Superseded by #N**.
 
 ## D2. Experiment tracking: Trackio or W&B
 
-- **Date:** 2026-11-29 · **Raised by:** MM · **Status:** Open (needs ZP and MM)
+- **Date:** 2026-11-29 · **Raised by:** MM · **Status:** Proposed (in the plan, v2)
 - **Problem:** The team rules use W&B (one project per repo, run name `<initials>-<experiment>-s<seed>`). `lerobot-train` in v0.7.0 logs to Trackio (`--trackio.enable`, `--trackio.project`, `--trackio.space_id`) and has no W&B option.
 - **Options:**
   1. Trackio for P1, with the same run-name pattern. Needs a note in the team rules, because that file is shared by all four repos.
   2. Pin an older LeRobot that still has W&B. TODO(check) which version, and what else that version lacks.
   3. Keep v0.7.0 and add W&B logging ourselves. Extra code that we maintain.
-- **Decision:** TODO
+- **Decision:** Option 1, Trackio. Run names follow the team pattern: `<initials>-<run>-s<seed>`. The Trackio project is named like the repo. MM raises a P1 note to the shared team rules at the weekly sync.
+- **Why:** It needs no extra code and keeps the version pinned in D1. Option 2 would give up v0.7.0, and option 3 is code nobody's workstream covers.
 
 ## D3. Evaluate policies with `lerobot-rollout`
 
@@ -34,14 +35,14 @@ no choice yet), **Superseded by #N**.
 ## D4. Dataset and model names
 
 - **Date:** 2026-11-29 · **Proposed by:** MM · **Status:** Proposed
-- **Decision:** Datasets are `<hf-org>/so101_cube_to_bowl_<variant>` (`_clean`, `_sloppy`), as the team rules require. Models are `<hf-org>/act_<variant>` (for example `act_clean50`). Eval datasets are `<hf-org>/eval_<model>`. Every record and rollout passes `--dataset.no_stamp=true`, so the name on the Hub is exactly the name above.
+- **Decision:** Datasets are `<hf-org>/so101_cube_to_bowl_<variant>` (`_clean`, `_sloppy`), as the team rules require. Models are `<hf-org>/act_<variant>` (for example `act_clean50`). Eval datasets are `<hf-org>/eval_<experiment>_<condition>` (for example `eval_quality_clean50`), so the same model tested under different conditions gets a separate dataset for each. Every record and rollout passes `--dataset.no_stamp=true`, so the name on the Hub is exactly the name above.
 - **Change from the scaffold:** the scaffold's README calls the clean dataset `so101_cube_to_bowl` with no suffix. It becomes `so101_cube_to_bowl_clean`.
 
 ## D5. Evaluation protocol
 
-- **Date:** 2026-11-29 · **Drafted by:** MM · **Owner:** SP · **Status:** Open (SP decides before the first trial)
+- **Date:** 2026-11-29 · **Drafted by:** MM · **Owner:** SP · **Status:** Proposed (in the plan, v2; SP accepts it in SP-1)
 - **Draft:** `docs/eval_protocol.md`. 20 trials per condition, 4 at each spot S1–S5, in randomised order. Conditions that are compared run in interleaved blocks in the same session. Each trial is scored from its video as `success`, `partial` or `fail`, and every `partial` or `fail` gets one failure mode.
-- **Open question:** is "cube in the bowl, arm never returns home" a `partial` or a `fail`? The scaffold says `partial`.
+- **Proposed answer to the open question:** "cube in the bowl, arm never returns home" is `partial`, with failure mode `no_return_home`. It keeps the success test strict (cube in bowl **and** arm home) without hiding that the main goal was reached.
 - **Rule:** once SP accepts this entry, it does not change during an experiment. Any later change needs a new entry.
 
 ## D6. Statistics for trial results
@@ -50,3 +51,30 @@ no choice yet), **Superseded by #N**.
 - **Decision:** Report every success rate as successes/trials with a Wilson 95% interval. Compare two conditions with a two-sided Fisher exact test on success vs. not-success. `eval/evaltool.py report` computes both.
 - **Why:** The team rules require the number of trials and a confidence interval for robot trials. With 20 trials per condition, the Wilson interval behaves better than the normal approximation near 0% and 100%, and Fisher's test is exact for small counts.
 - **Consequence:** only large differences reach p < 0.05 with 20 trials per condition. `docs/eval_protocol.md` has the table. Smaller gaps are reported as trends.
+
+## D7. One training seed per model
+
+- **Date:** 2026-11-29 · **Proposed by:** MM · **Status:** Proposed (in the plan, v2)
+- **Decision:** Train `act_clean50` and `act_sloppy50` once each, with seed 1000 and the same config.
+- **Why:** The team rules ask for at least 3 seeds for learning results, but trials at the arm are the bottleneck and only ZP can run them. Three seeds per model would turn 40 `quality` trials into 120.
+- **Consequence:** the README and model cards say the result comes from one seed per model, so a gap between the conditions could partly be seed variation.
+
+## D8. Who runs, scores and checks trials
+
+- **Date:** 2026-11-29 · **Proposed by:** MM · **Status:** Proposed (in the plan, v2)
+- **Decision:** ZP operates the arm in every trial and fills `video_ref` and safety notes. SP scores every trial from its video afterwards. MM rescores 10 trials per experiment, picked by `evaltool` with a fixed seed, without seeing SP's scores. MM reports the agreement with SP's scores in `RESULTS.md`. The reported results use SP's scores.
+- **Why:** ZP has to be at the arm for every motor command anyway. Scoring from video, by someone who didn't run the trial, keeps the scoring step separate. The rescore shows whether the rubric gives the same answer for a second person.
+
+## D9. Experiments
+
+- **Date:** 2026-11-29 · **Proposed by:** MM · **Status:** Proposed (in the plan, v2)
+- **Decision:** Two experiments, each with its conditions interleaved:
+  - `quality`: `act_clean50` vs `act_sloppy50`, 20 trials each (the headline).
+  - `generalization`: `act_clean50` under `normal`, `lighting` and `bowl_moved`, 20 trials each. SP defines the exact changes (SP-3).
+- **Dropped:** `data_scale`, `policy`, and the optional re-record loop. If the clean set is late, `generalization` drops to `normal` plus one change.
+
+## D10. Trial time limit
+
+- **Date:** 2026-11-29 · **Proposed by:** MM · **Status:** Proposed (in the plan, v2)
+- **Decision:** `EVAL_EPISODE_TIME_S` = 1.5 × the longest kept episode in the clean set, rounded up to the next 5 s. SP sets it once the clean set is recorded, and it doesn't change for the rest of the project.
+- **Why:** The limit should come from how long the task actually takes, not from a guess. The scaffold's 30 s is a placeholder until then.
