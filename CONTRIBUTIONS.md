@@ -34,6 +34,11 @@ Entries say when someone worked inside another person's workstream.
 - **2026-11-29, project plan (branch `zp/docs/plan`).** Done for the lead (ZP): `docs/plan.md`
   v2 (scope, week-by-week tasks for all three, milestones, interfaces, issue list) and the
   proposed decisions D2, D5 and D7–D10 in `docs/decisions.md`. The lead approves or changes them.
+- **2026-11-30, split `eval/evaltool.py` by owner (#6).** Moved code without changing it:
+  the `schedule` command and trials.csv schema to `eval/schedule.py` (SP's workstream), the
+  `demos` command to `eval/demos.py` (ZP's workstream), the statistics and `report` to
+  `eval/stats.py`, and shared helpers to `eval/common.py`. Output checked identical on 21
+  command cases.
 - **2026-11-29, not yet committed:** an audit of the scripts against LeRobot v0.7.0, and a
   prototype demo-quality checker that belongs to P2. Both are described in `docs/handoff.md`
   and go to their owners through issues.
