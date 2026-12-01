@@ -31,7 +31,7 @@ DEVICE="${DEVICE:-cuda}"                        # cuda on Colab/Kaggle, mps on A
 RAN_BY="${RAN_BY:-CHANGE_ME}"                   # who runs the training: MM, ZP or SP
 SEED="${SEED:-1000}"                            # one seed per model, the same for every run (D7)
 TRACKIO_PROJECT="${TRACKIO_PROJECT:-so101-imitation-learning}"  # named like the repo (D2)
-TRACKIO_SPACE="${TRACKIO_SPACE:-}"              # optional HF Space for the curves, e.g. <hf-org>/so101-training
+TRACKIO_SPACE="${TRACKIO_SPACE:-}"              # leave empty: no Space in P1 (D2)
 
 CAMERAS="{ wrist: {type: opencv, index_or_path: ${WRIST_CAM}, width: ${CAM_W}, height: ${CAM_H}, fps: ${CAM_FPS}}, front: {type: opencv, index_or_path: ${FRONT_CAM}, width: ${CAM_W}, height: ${CAM_H}, fps: ${CAM_FPS}}}"
 

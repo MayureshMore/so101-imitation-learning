@@ -10,8 +10,10 @@
 #
 # Keep the steps, batch size and seed the same across runs you compare (D7: seed 1000).
 # The Trackio run is named <initials>-<run_name>-s<seed>, e.g. mm-act_clean50-s1000 (D2).
-# Set TRACKIO_SPACE to log to a Hugging Face Space, so the curves outlive a Colab session.
-# Without it, runs go to a local database; view them with `trackio show --project <project>`.
+# Runs go to Trackio's local database (TRACKIO_DIR, or ~/.cache/huggingface/trackio). D2: no
+# Space, because free Hugging Face orgs can't host one, so copy the database off Colab after
+# each run and view it with `TRACKIO_DIR=<folder> trackio show --project <project>`.
+# TRACKIO_SPACE stays empty unless a later decision adds a Space.
 # Set DATASET_REVISION to a commit of the dataset repo to train on exactly that version.
 #
 # CHECK_ONLY=1 parses and validates the arguments the way lerobot-train does, then stops.

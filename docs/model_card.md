@@ -2,7 +2,7 @@
 library_name: lerobot
 pipeline_tag: robotics
 tags: [lerobot, act, so101, imitation-learning]
-datasets: [HF_ORG/so101_cube_to_bowl_clean]
+datasets: [MSZ-Robotics/so101_cube_to_bowl_clean]
 license: apache-2.0
 ---
 
@@ -39,14 +39,14 @@ X of 10. Protocol, raw trial data and the provenance of every number: GITHUB_REP
 
 | | |
 |---|---|
-| Dataset | [HF_ORG/so101_cube_to_bowl_clean](https://huggingface.co/datasets/HF_ORG/so101_cube_to_bowl_clean) at revision X, 50 episodes, wrist + front camera |
+| Dataset | [MSZ-Robotics/so101_cube_to_bowl_clean](https://huggingface.co/datasets/MSZ-Robotics/so101_cube_to_bowl_clean) at revision X, 50 episodes, wrist + front camera |
 | Policy | ACT, LeRobot v0.7.0 (commit `410c095e`) |
 | Steps / batch size | X / X |
 | Seed | 1000 (one training run per model) |
 | Hardware | X GPU, X min per 1k steps |
 | Trained by, date | X, X |
 | Code commit | X (training record: `results/train/X.json`) |
-| Training curves | Trackio run `X` (link to the Trackio Space, if one was used) |
+| Training curves | Trackio run `X`, in a local Trackio database kept outside git (D2: no Space) |
 
 ## Use
 
@@ -54,7 +54,7 @@ Run it with `lerobot-rollout` (LeRobot v0.7.0). The robot, camera names and reso
 match training.
 
 ```bash
-lerobot-rollout --strategy.type=episodic --policy.path=HF_ORG/act_clean50 \
+lerobot-rollout --strategy.type=episodic --policy.path=MSZ-Robotics/act_clean50 \
   --robot.type=so101_follower --robot.port=<port> --robot.id=<id> \
   --robot.cameras="<same camera names and resolution as training>" \
   --dataset.repo_id=<user>/eval_quality_clean50 --dataset.no_stamp=true \
