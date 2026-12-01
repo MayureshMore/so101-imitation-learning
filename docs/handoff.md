@@ -9,13 +9,13 @@ Updated at the end of every session. Newest session at the top.
   - #8, `1115677` on `mm/fix/train-trackio`: the `train.sh` and `config.sh` comments say `TRACKIO_SPACE` stays empty, and the model card template names `MSZ-Robotics`. `CHECK_ONLY=1` passes, and the 20 tests pass.
   - #12, `6ad1ee8` on this branch: the notebook sets `HF_ORG` to `MSZ-Robotics`, leaves `TRACKIO_SPACE` empty, sends Trackio to `outputs/trackio`, and downloads that database as a second zip. Every code cell ran again locally (20 steps on `lerobot/pusht`), and the zip holds the run's 4 logged points.
 - Opened the four PRs as stacked drafts, each based on the branch before it: #29 (#6, base `zp/docs/plan`), #30 (#10), #31 (#8), #32 (#12).
-- Actions created no runs for #29–#32 either. So CI isn't running anywhere in this repo, not only on #28.
+- CI: Actions had never processed an event in this repo (no `github-actions` check suite on any commit), although it was enabled. Turning Actions off and on again in the repo settings fixed it. #29's run then passed (lint and test, run 46722473839).
 
 ### Next
 - After #28 and the plan PR merge: rebase #29 onto `main` with `git rebase --onto origin/main 278c7fa mm/refactor/split-evaltool`, push with `--force-with-lease`, change its base to `main` and mark it ready. CODEOWNERS then requests ZP and SP.
 - After each PR merges, do the same for the next one, using the old tip of the branch before it in place of `278c7fa`. That rebase also brings `1115677` into `mm/feat/colab-pipeline`.
 - MM-5 (#18): pick the step count, or checkpoint and resume across Colab sessions, before the clean set is up. TODO(measure): loss at the chosen step count.
-- Find out why Actions never creates a run in this repo.
+- #28 hasn't had an event since the Actions fix, so it has no CI run yet. A new push, or closing and reopening it, starts one.
 
 ### Blockers
 - #28 waits on SP's review, and the plan PR waits on #28.
