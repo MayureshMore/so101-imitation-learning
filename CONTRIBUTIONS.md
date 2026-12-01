@@ -40,4 +40,4 @@ Entries say when someone worked inside another person's workstream.
 
 ## Shradha Pujari (SP)
 
-- No work recorded yet.
+- **2026-11-30, generalization changes (#5, SP-3).** Proposed D11 in `docs/decisions.md`: `bowl_moved` (sideways shift so the new outline clears the recorded one, with rules for picking the direction and checking reach and camera views) and `lighting` (one fixed side lamp, with a reference frame to check it each session), plus the fallback if only one change can run. Distances and lamp details are `TODO(measure)` until ZP-5.

@@ -83,3 +83,41 @@ no choice yet), **Superseded by #N**.
 - **Date:** 2026-11-29 · **Proposed by:** MM · **Status:** Accepted by ZP, 2026-11-30
 - **Decision:** `EVAL_EPISODE_TIME_S` = 1.5 × the longest kept episode in the clean set, rounded up to the next 5 s. SP sets it once the clean set is recorded, and it doesn't change for the rest of the project.
 - **Why:** The limit should come from how long the task actually takes, not from a guess. The scaffold's 30 s is a placeholder until then.
+
+## D11. Generalization changes: `lighting` and `bowl_moved`
+
+- **Date:** 2026-11-30 · **Proposed by:** SP · **Owner:** SP · **Status:** Proposed (needs ZP to confirm both can be set up at the arm; SP-3, #5)
+- **Context:** D9 tests `act_clean50` under `normal`, `lighting` and `bowl_moved`. Each change must be something the clean demos never saw, must change **one** thing only, and must be repeatable exactly, because the three conditions are interleaved block by block in the same session.
+- **`normal`:** the recording scene from `docs/SOP.md` §2, unchanged, with the lamp below switched off.
+
+### `bowl_moved`
+
+- **What changes:** the bowl's position only. Same bowl, same orientation, same cube spots S1–S5, same lighting.
+- **Where:** the bowl is shifted sideways, as seen from the front camera, until its new outline no longer overlaps the recorded outline. Shift = the bowl's outer diameter + 20 mm, measured from the recorded outline's edge to the new outline's edge in the same direction. Shift: TODO(measure) mm, direction: TODO(measure) (left or right).
+- **Choosing the direction (ZP, at ZP-5):** take the side that:
+  1. keeps the whole bowl in the front camera's view;
+  2. is in the wrist camera's view when the arm is above the bowl;
+  3. is within the arm's reach, checked by ZP with teleop only, no policy running;
+  4. covers no cube spot and doesn't block the path from any spot to the bowl.
+  If both sides pass, take the one farther from the spots. If neither passes, reduce the shift in steps of 10 mm until one does, but never so far that the new outline overlaps the old one. If that happens, tell SP before any trial runs: a partial overlap is a different experiment.
+- **Why no overlap:** with an overlapping bowl, a policy that ignores the camera and drops the cube at the memorised place could still succeed. With no overlap, success means the policy found the bowl.
+- **Repeating it each block:** mark the new position with two small corner ticks on the far side of the bowl, outside both camera views where possible. Lay them before the first `generalization` trial, so all three conditions share the same marks. Photo: `media/scene_bowl_moved.jpg` (top-down, bowl in the new position, ruler in frame).
+
+### `lighting`
+
+- **What changes:** one extra light. The room lighting stays as in SOP §2, and nothing else moves.
+- **Where:** a desk lamp on one side of the table, pointed at the centre of the cube spots, so the cube and bowl cast clearly different shadows from the recording scene. Lamp: TODO(measure) (model and bulb), side: TODO(measure), distance from the arm base: TODO(measure) mm, bulb height above the table: TODO(measure) mm.
+- **Constraints:**
+  - The lamp itself is never visible in either camera, including the wrist camera while ZP teleoperates over all five spots and the bowl.
+  - It stays in place, switched off, during `normal` and `bowl_moved` trials, so moving it doesn't take time and can't shift it between blocks.
+  - No direct sun, as in the SOP. Camera settings are the same as when the clean set was recorded; don't adjust them for this condition.
+- **Repeating it each session:**
+  - Tape the lamp's base and mark the head's angle.
+  - At the first `lighting` session, save one front-camera frame with the lamp on and the cube on S3 as `media/lighting_ref_front.jpg`.
+  - At the start of every later session, switch the lamp on, put the cube on S3 and compare the live front view with that frame: the cube's shadow should fall in the same direction and have the same length. If it doesn't, fix the lamp before any trial runs.
+
+### Fallback and consequences
+
+- **If the clean set is late** (D9: `normal` plus one change): keep `bowl_moved`. Its setup is a measured distance, so it's the more exactly repeatable of the two, and it tests whether the policy looks at the bowl at all.
+- **Known confound:** the corner ticks for `bowl_moved` appear in all three conditions but not in the clean demos. Keeping them small and outside the camera views limits this; any ticks that are visible are noted in the results.
+- **Once ZP confirms:** ZP fills the `TODO(measure)` values at ZP-5 (#11), with the photos, and accepts this entry as lead. It doesn't change during the experiment.

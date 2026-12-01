@@ -2,6 +2,19 @@
 
 Updated at the end of every session. Newest session at the top.
 
+## 2026-11-30 (3) · driver: SP
+
+### Done
+- SP-3 (#5) on branch `sp/docs/generalization-changes`: D11 proposed in `docs/decisions.md`, defining `lighting` and `bowl_moved`, with `TODO(measure)` for every distance and the lamp details.
+- Earlier today: SP-1 (#3) on `sp/docs/eval-protocol-v1` and SP-2 (#4) on `sp/docs/scoring-guide`, both pushed.
+
+### Next
+- ZP: confirm on #5 that both changes can be set up; fill D11's `TODO(measure)` values at ZP-5 (#11).
+- SP: submit the review on setup PR #28; score the SP-2 pilot episodes.
+
+### Blockers
+- All three SP PRs wait for the setup and plan PRs (#1). SP-1 and SP-3 both edit `docs/decisions.md`; all three edit `CONTRIBUTIONS.md` and `docs/handoff.md`. Merge SP-1 first, then rebase the others.
+
 ## 2026-11-29 · driver: MM
 
 ### Done
