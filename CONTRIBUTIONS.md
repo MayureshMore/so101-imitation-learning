@@ -40,4 +40,4 @@ Entries say when someone worked inside another person's workstream.
 
 ## Shradha Pujari (SP)
 
-- No work recorded yet.
+- **2026-11-30, `eval.sh` for LeRobot v0.7.0 (#14, SP-4).** Switched `scripts/eval.sh` to `lerobot-rollout --strategy.type=episodic` (D3), starting from MM's audit patch: `--dataset.no_stamp=true`, D4 eval dataset names (`eval_<experiment>_<condition>`, checked by the script), and the → / ← / Esc keys in the usage. Added `CHECK_ONLY=1` and `scripts/check_rollout_args.py`, following ZP's `check_record_args.py` from ZP-3: it parses the flags with lerobot-rollout's own config, loads the policy config and applies rollout's camera-name check, without an arm. Checked against `MSZ-Robotics/act_pipeline_test` on LeRobot v0.7.0 (`410c095e`, Python 3.12.14, macOS). Updated the README's eval example.
