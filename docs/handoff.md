@@ -2,6 +2,24 @@
 
 Updated at the end of every session. Newest session at the top.
 
+## 2026-11-30 (4) · driver: SP
+
+### Done
+- SP-4 (#14) on branch `sp/fix/eval-rollout`: `scripts/eval.sh` runs `lerobot-rollout --strategy.type=episodic` with `--dataset.no_stamp=true` and D4 names; `CHECK_ONLY=1` runs `scripts/check_rollout_args.py`.
+- Installed LeRobot v0.7.0 (`410c095e`) in `~/lerobot` with a uv venv on Python 3.12.14 (macOS), extras `feetech,core_scripts`. The clone skips git-lfs files (git-lfs isn't installed); they're only test assets.
+- Argument check, no arm, fake port, `HF_USER=MSZ-Robotics`:
+  - `MSZ-Robotics/act_pipeline_test` with no `--rename_map`: fails with a camera mismatch, as `lerobot-rollout` would at the arm. The test model was trained on `lerobot/svla_so101_pickplace` (cameras `up`, `side`); our `config.sh` cameras are `wrist`, `front`.
+  - Same model with `--rename_map` mapping `front`→`up`, `wrist`→`side`: passes.
+  - `act_clean50` as the eval name: refused (not D4). `--strategy.type=base`: refused.
+  - No dataset folder created in `~/.cache/huggingface/lerobot`.
+
+### Next
+- MM: train `act_clean50` and `act_sloppy50` on our datasets, so their camera names are `wrist` and `front` and no rename map is needed. Run `CHECK_ONLY=1 scripts/eval.sh` against each model before ZP's first trial.
+- `docs/model_card.md` (MM) still shows the old `lerobot-record --policy.path` eval command and `eval_act_clean50`.
+
+### Blockers
+- PR waits for the setup and plan PRs (#1).
+
 ## 2026-11-29 · driver: MM
 
 ### Done
