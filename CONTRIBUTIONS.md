@@ -40,4 +40,4 @@ Entries say when someone worked inside another person's workstream.
 
 ## Shradha Pujari (SP)
 
-- No work recorded yet.
+- **2026-11-30, scoring guide (#4, SP-2).** Wrote the scoring guide in `docs/failure_analysis.md`: the first-unrecovered-failure rule with a tie order, an exact `hesitation` rule (stall of 2.0 s or more), how `duration_s` is timed from the video, the per-trial scoring steps, and the pilot setup on 10 episodes of `lerobot/svla_so101_pickplace`. Kept the six modes, so `KNOWN_MODES` is unchanged. Pilot scores still to come.
