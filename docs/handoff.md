@@ -2,6 +2,19 @@
 
 Updated at the end of every session. Newest session at the top.
 
+## 2026-11-30 · driver: SP
+
+### Done
+- SP-1 (#3) on branch `sp/docs/eval-protocol-v1`: `docs/eval_protocol.md` frozen as v1 against plan v2 (two experiments, rubric, three-pass fill of `results/trials.csv`, `video_ref` format, safety stops, redo rule, `lerobot-rollout` reset and keys, time-limit rule, interleaving). D5 marked Accepted by SP in `docs/decisions.md`.
+
+### Next
+- Open the SP-1 PR once ZP merges the setup PR (#28) and the plan PR; rebase onto `main` first.
+- SP-2 (#4): scoring guide in `docs/failure_analysis.md` (first-failure rule, `duration_s` timing, exact `hesitation` threshold), then pilot on ~10 episodes of `lerobot/svla_so101_pickplace`. The protocol already points to these rules.
+- SP-3 (#5): D11 for `lighting` and `bowl_moved`, distances `TODO(measure)` until ZP-5 (#11).
+
+### Blockers
+- PR waits on #1 (setup and plan PRs merged).
+
 ## 2026-11-29 · driver: MM
 
 ### Done
