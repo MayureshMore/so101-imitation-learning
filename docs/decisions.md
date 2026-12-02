@@ -51,7 +51,8 @@ no choice yet), **Superseded by #N**.
 - **Rule:** once SP accepts this entry, it does not change during an experiment. Any later change needs a new entry.
 - **Owner's note (2026-11-30):** accepted as proposed: "cube in the bowl, arm never returns home" is `partial` with `no_return_home`. Protocol v1 in `docs/eval_protocol.md` adds three rules the draft left open:
   - **Safety stops:** only ZP calls one. A stop caused by the policy is a real trial, scored from the video up to the stop (`fail` if the cube was never grasped and lifted, `partial` if it was), and never redone.
-  - **Redo rule:** a redo is allowed only for a setup mistake or a hardware fault that isn't the policy's doing, never because the policy failed.
+  - **Redo rule:** a redo is allowed only for a setup mistake, or a fault before the policy moves or clearly outside the arm, never because the policy failed.
+  - **Push-in:** a cube pushed or dragged into the bowl without a lift is `fail` (`other`, note `push_in`); `success` needs a lift.
   - **Who fills what:** `results/trials.csv` is filled in three passes (SP schedules, ZP fills `video_ref` and `notes`, SP scores from video), following D8.
 
 ## D6. Statistics for trial results
