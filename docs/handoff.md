@@ -2,6 +2,22 @@
 
 Updated at the end of every session. Newest session at the top.
 
+## 2026-12-01 (night) · driver: MM · ZP's reviews of #31, #33, #34 and #36
+
+### Done
+- Restacked #31–#34 onto #30's tip `609f312`, so every branch has the UTF-8 fix. ZP's Windows test failures on #31–#34 came from the old base. No conflicts. Tips: #31 `85e969a`, #32 `3f8e9d6`, #33 `cc6f345`, #34 `a8b4346`.
+- #33, `cc6f345`: the note under the agreement table says "Same failure mode" compares the mode only, so `partial (missed_grasp)` and `fail (missed_grasp)` match.
+- #34, `a8b4346`:
+  - The card's Use block records to `<your-org>/eval_<model>` without `no_stamp`, so a copied command can't write into our trial datasets. The template matches.
+  - The curves row says "local Trackio database (D2: no Space)".
+  - Tied failure modes are all listed.
+- #36, `2be58f4`: the "Proposed" status line in `decisions.md` matches D12.
+- 43 tests pass, also under an ISO-8859-1 locale with `-X warn_default_encoding`.
+
+### Next
+- After #28 and the plan PR merge, rebase the stack onto `main` bottom up. #31–#34 are now built on the tip of the branch below them, so cut each at the new tips above. #29 is still cut at `278c7fa`, and #36 at `a7f243c`.
+- `results/train/act_pipeline_test.json` records commit `02f8fe6`. Rebasing, and later "Rebase and merge", give that commit a new SHA, so the recorded one won't be on `main`. Decide whether to keep it reachable, for example with a tag.
+
 ## 2026-12-01 (evening) · driver: MM · issues #24, #25 (tooling that needs no hardware)
 
 ### Done
