@@ -5,7 +5,7 @@
 # Default and project-level files: the P1 lead (ZP)
 *                              @zeelpatel2
 
-# ZP: arm build, calibration, recording SOP, recording demos
+# ZP: arm build, calibration, recording SOP, recording both demo sets
 /docs/setup.md                 @zeelpatel2
 /docs/SOP.md                   @zeelpatel2
 /scripts/teleop.sh             @zeelpatel2
@@ -14,12 +14,16 @@
 /calibration/                  @zeelpatel2
 /media/build/                  @zeelpatel2
 
-# MM: training pipeline (ACT on Colab), statistics, P2 QC on P1 data
+# MM: training pipeline and tooling, statistics, P2 QC on P1 data, README and STATUS (D12)
 /scripts/train.sh              @MayureshMore
-/configs/                      @MayureshMore
 /docs/model_card.md            @MayureshMore
+/README.md                     @MayureshMore
+/docs/STATUS.md                @MayureshMore
 
-# SP: trial protocol, rubric, scoring, failure analysis, generalization
+# Training configs: MM's pipeline, SP trains the models (D12)
+/configs/                      @MayureshMore @Shradhapujari
+
+# SP: model training, trial protocol, operating and scoring trials, failure analysis, generalization
 /docs/eval_protocol.md         @Shradhapujari
 /docs/failure_analysis.md      @Shradhapujari
 /scripts/eval.sh               @Shradhapujari

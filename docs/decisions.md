@@ -1,6 +1,8 @@
 # Decisions
 
-Dated entries for every design or evaluation decision. The lead (ZP) owns this file.
+Dated entries for every design or evaluation decision. The lead (ZP) owns this file. Under
+D12, a workstream owner can accept a decision that only affects their own workstream, and
+ZP can object within 48 h.
 Changing a decision needs a new entry that says why; don't edit an old one.
 
 Status values: **Proposed** (needs the lead's yes), **Accepted**, **Open** (options listed,
@@ -83,3 +85,21 @@ no choice yet), **Superseded by #N**.
 - **Date:** 2026-11-29 · **Proposed by:** MM · **Status:** Accepted by ZP, 2026-11-30
 - **Decision:** `EVAL_EPISODE_TIME_S` = 1.5 × the longest kept episode in the clean set, rounded up to the next 5 s. SP sets it once the clean set is recorded, and it doesn't change for the rest of the project.
 - **Why:** The limit should come from how long the task actually takes, not from a guess. The scaffold's 30 s is a placeholder until then.
+
+## D12. Restructure: SP trains and operates the trials, MM writes the README
+
+- **Date:** 2026-12-01 · **Proposed by:** MM, on #1 · **Status:** Accepted by ZP and SP on #1, 2026-12-01
+- **Decision:**
+  - SP trains `act_clean50` and `act_sloppy50` (MM-5, #18), after a practice run on `_practice` (SP-9, #35).
+  - SP operates the arm in every trial (ZP-9, ZP-10) and fills `video_ref`. ZP is at the arm for every session as safety supervisor: ZP calls every safety stop and redo, and writes it in `notes` as it happens. This amends D8, where ZP operated the arm. The rest of D8 stays: SP scores every trial from its video, and MM rescores 10 per experiment without seeing SP's scores.
+  - SP sets up and measures the D11 generalization changes at the arm, with ZP.
+  - MM writes the README and video (ZP-11, #27) and the weekly `docs/STATUS.md`.
+  - The reviewer who approves a routine PR merges it. ZP keeps the plan and decision PRs.
+  - A workstream owner accepts a decision that only affects their own workstream, and ZP can object within 48 h. Decisions that cross workstreams still go to ZP.
+  - MM-6 (#19) stays with MM unless P2's `demo-qc scan` is ready by the end of week 4; then it goes to SP.
+  - ZP keeps the lead role, the arm, recording both demo sets and safety supervision. Plan IDs don't change; only the issues' owners do.
+- **Why:** ZP was on the critical path for almost everything: 11 tasks, 8 of them at the arm, plus every merge, decision, STATUS and the README. SP's P1 work was mostly protocol and scoring. After this change ZP's own part of the critical path ends at ZP-8, and SP gets the hands-on training and robot work.
+- **Why ZP still records both sets:** SOP §7 says only the operator's behaviour changes between the clean and sloppy sets. A different recorder for the sloppy set would mix "who recorded it" with "how sloppy it was".
+- **Trade-off:** SP sees each trial live before scoring it. Limits: scores come only from the video and the rubric; SP doesn't read `notes` until a trial has an outcome; every stop and redo is ZP's call, written during the session; MM's blind rescore measures how far the two scorers agree.
+- **Trial dates (ZP, on #1):** `quality` on Mon 14 Dec, `generalization` on Wed 16 Dec. On Tue 15 Dec SP scores `quality` and MM rescores it, before the second session.
+- **Consequences:** `docs/plan.md` v3; #18, #20 and #21 reassigned to SP and #27 to MM; new issue #35 (SP-9); a new P1 row in the shared team rules (`CLAUDE.md`, copied to all four repos); the roles in `docs/eval_protocol.md`, which SP updates in the SP-1 PR.

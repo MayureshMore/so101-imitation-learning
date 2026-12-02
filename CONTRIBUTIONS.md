@@ -3,13 +3,13 @@
 Who did what in P1. Update this file in every PR. Resume bullets and any paper credit come
 from this file only, so list only work you did yourself.
 
-Workstreams (from the team rules):
+Workstreams (from the team rules; P1's row changed with D12 on 2026-12-01):
 
 | Person | Workstream in P1 |
 |---|---|
-| Zeel Patel (ZP), lead | Arm build, calibration, recording SOP, recording demos |
-| Mayuresh More (MM) | Training pipeline (ACT on Colab), statistical evaluation, running P2's QC tool on P1 data |
-| Shradha Pujari (SP) | Trial protocol and scoring rubric, scoring trials from saved videos, failure analysis, generalization experiment |
+| Zeel Patel (ZP), lead | Arm build, calibration, recording SOP, recording both demo sets, safety supervisor for every arm session |
+| Mayuresh More (MM) | Training pipeline and tooling (Colab notebook, provenance), statistical evaluation, running P2's QC tool on P1 data, README and video |
+| Shradha Pujari (SP) | Model training, real-robot evaluation (protocol, operating trials with ZP supervising, scoring from saved videos), generalization experiment, failure analysis |
 
 Entries say when someone worked inside another person's workstream.
 
@@ -37,6 +37,10 @@ Entries say when someone worked inside another person's workstream.
 - **2026-11-29, not yet committed:** an audit of the scripts against LeRobot v0.7.0, and a
   prototype demo-quality checker that belongs to P2. Both are described in `docs/handoff.md`
   and go to their owners through issues.
+- **2026-12-01, restructure (D12, branch `mm/docs/plan-v3`).** Proposed the restructure on #1,
+  which ZP and SP accepted. Wrote `docs/plan.md` v3 and decision D12, the new P1 row in the team
+  rules (`CLAUDE.md`), the `CODEOWNERS` changes, and the new issue #35 (SP-9). Reassigned #18,
+  #20 and #21 to SP and #27 to MM.
 
 ## Shradha Pujari (SP)
 
