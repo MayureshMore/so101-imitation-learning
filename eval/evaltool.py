@@ -8,6 +8,7 @@
   rescore   pick trials for a second, blind scorer and append them to results/rescore.csv
   train-record  write results/train/<run>.json for one training run
   model-card    write a model's Hugging Face card from results/
+  qc-compare    compare P2's QC scan flags with the flaws tagged in results/recording_log.csv
 
 Examples:
   python eval/evaltool.py schedule --experiment quality --conditions clean50 sloppy50 \\
@@ -18,6 +19,8 @@ Examples:
       --append results/rescore.csv
   python eval/evaltool.py model-card results/train/act_clean50.json --experiment quality \\
       --condition clean50 --generalization generalization --out results/model_cards/act_clean50.md
+  python eval/evaltool.py qc-compare results/recording_log.csv results/qc/so101_cube_to_bowl_clean.csv \\
+      results/qc/so101_cube_to_bowl_sloppy.csv --out results/qc/compare.md
 """
 
 # Command-line entry point only. Each subcommand lives in its owner's module:
@@ -28,6 +31,7 @@ Examples:
 #   rescore.py       MM (second-scorer pick)
 #   train_record.py  MM (training-run provenance)
 #   model_card.py    MM (model cards from results/)
+#   qc_compare.py    MM (P2's QC scan vs. recorded flaws)
 #   common.py        shared helpers, including provenance
 from __future__ import annotations
 
@@ -36,6 +40,7 @@ import sys
 
 import demos
 import model_card
+import qc_compare
 import rescore
 import schedule
 import stats
@@ -56,6 +61,7 @@ def main(argv: list[str] | None = None) -> None:
     rescore.add_parser(sub)
     train_record.add_parser(sub)
     model_card.add_parser(sub)
+    qc_compare.add_parser(sub)
     args = parser.parse_args(argv)
     args.func(args)
 

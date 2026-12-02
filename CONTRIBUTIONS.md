@@ -68,6 +68,12 @@ Entries say when someone worked inside another person's workstream.
   `docs/model_card.md`. A value that isn't measured yet is an error, or `TODO(measure)` with
   `--draft`. 7 new tests, including one that keeps the card's sections in line with the
   template. Filling and pushing the real cards waits for the trials.
+- **2026-12-01, QC scan vs. recorded flaws (#19, tooling only).** New `qc-compare` command
+  (`eval/qc_compare.py`) joins P2's `demo-qc scan` CSVs with the recording log by dataset and
+  episode, and writes which checks fire on which flaw tags, how often they fire on episodes
+  with no tag, and lists of missed and untagged-but-flagged episodes. It checks the scan
+  columns against the contract in `robot-demo-qc/README.md` and refuses episode lists that
+  don't match the log. 7 new tests. Running it waits for both datasets and P2's scan.
 - **2026-11-29, not yet committed:** an audit of the scripts against LeRobot v0.7.0, and a
   prototype demo-quality checker that belongs to P2. Both are described in `docs/handoff.md`
   and go to their owners through issues.
