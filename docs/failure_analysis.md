@@ -22,7 +22,7 @@ every trial already scored.
 | `hesitation` | The arm stalls or wobbles for 2.0 s or more (see the rule below), or the trial reaches the time limit with no other mode seen. | Pauses or re-grasps in the demos. Demos that disagree about which way to go. |
 | `wrong_spot` | The arm reaches where the cube isn't, or releases the cube outside the bowl. | Spots covered unevenly. The policy learned an average path instead of looking at the cube. |
 | `no_return_home` | The cube is in the bowl, but the arm doesn't go home. | Demos end before the arm is fully home, or the hold at home is too short. |
-| `other` | Anything else, including a safety stop with no mode seen before it. Describe it in `notes`. | |
+| `other` | Anything else, including a safety stop with no mode seen before it, and a cube pushed into the bowl without a lift (`push_in` in `notes`). Describe it in `notes`. | |
 
 ### Picking the one mode: the first unrecovered failure
 
@@ -70,7 +70,8 @@ An eval episode runs until the time limit or until ZP presses →, so the episod
 
 - **Start (t = 0):** the first frame of the episode.
 - **End, `success`:** the first frame where the cube rests in the bowl and the arm is at rest
-  in the home pose (the same pose as in the first frame).
+  in the home pose (the same pose as in the first frame). The first frame is home because every
+  trial starts there, and `lerobot-rollout` moves the arm back to that start pose before each trial.
 - **End, `partial` or `fail`:** the first frame of the mode's event (the frame the cube
   starts to fall, the gripper closes on air, the stall starts, and so on). For a timeout with
   no other mode, the end of the episode.
