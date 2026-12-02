@@ -62,6 +62,12 @@ Entries say when someone worked inside another person's workstream.
   table of every disagreement. It checks that each rescored trial matches `trials.csv` by order,
   experiment and video. New module `eval/agreement.py`, 9 new tests. The rescoring itself waits
   for the trial videos.
+- **2026-12-01, model cards from `results/` (#25, tooling only).** New `model-card` command
+  (`eval/model_card.py`) writes a model's Hub card from its training record and config, the
+  scored trials, the blind rescore and the recording log, in the layout of
+  `docs/model_card.md`. A value that isn't measured yet is an error, or `TODO(measure)` with
+  `--draft`. 7 new tests, including one that keeps the card's sections in line with the
+  template. Filling and pushing the real cards waits for the trials.
 - **2026-11-29, not yet committed:** an audit of the scripts against LeRobot v0.7.0, and a
   prototype demo-quality checker that belongs to P2. Both are described in `docs/handoff.md`
   and go to their owners through issues.
