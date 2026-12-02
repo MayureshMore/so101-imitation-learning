@@ -9,12 +9,16 @@ Updated at the end of every session. Newest session at the top.
   - #8, `1115677` on `mm/fix/train-trackio`: the `train.sh` and `config.sh` comments say `TRACKIO_SPACE` stays empty, and the model card template names `MSZ-Robotics`. `CHECK_ONLY=1` passes, and the 20 tests pass.
   - #12, `6ad1ee8` on this branch: the notebook sets `HF_ORG` to `MSZ-Robotics`, leaves `TRACKIO_SPACE` empty, sends Trackio to `outputs/trackio`, and downloads that database as a second zip. Every code cell ran again locally (20 steps on `lerobot/pusht`), and the zip holds the run's 4 logged points.
 - Opened the four PRs as stacked drafts, each based on the branch before it: #29 (#6, base `zp/docs/plan`), #30 (#10), #31 (#8), #32 (#12).
+- ZP reviewed #29–#32 (2026-12-02 UTC). Fixes, each pushed to its own branch:
+  - #30, `609f312`: every file in `eval/` is read and written as UTF-8, and stdout too when run as a script. On Windows `report --out` crashed on the `≥` in `RESULTS.md`. `train-record` refuses NaN and infinity in `--extra`, and records `config_path` relative to the repo root. 24 tests pass, also under an ISO-8859-1 locale and with `-X warn_default_encoding`.
+  - #31, `bbfbfe2`: `train.sh` refuses `--seed`; the seed comes from `SEED`.
+  - #32: the notebook's `RAN_BY` comment says SP runs the MM-5 trainings under the #1 restructure.
 - CI: Actions had never processed an event in this repo (no `github-actions` check suite on any commit), although it was enabled. Turning Actions off and on again in the repo settings fixed it. #29's run then passed (lint and test, run 46722473839).
 
 ### Next
 - After #28 and the plan PR merge: rebase #29 onto `main` with `git rebase --onto origin/main 278c7fa mm/refactor/split-evaltool`, push with `--force-with-lease`, change its base to `main` and mark it ready. CODEOWNERS then requests ZP and SP.
-- After each PR merges, do the same for the next one, using the old tip of the branch before it in place of `278c7fa`. That rebase also brings `1115677` into `mm/feat/colab-pipeline`.
-- MM-5 (#18): pick the step count, or checkpoint and resume across Colab sessions, before the clean set is up. TODO(measure): loss at the chosen step count.
+- After each PR merges, do the same for the next one, using the old tip of the branch before it in place of `278c7fa`. #31 and #32 are stacked on older tips of #30 and #31, so use the tips they were built on (`87f3e6e` for #31, `433377d` for #32). The rebases bring `609f312`, `1115677` and `bbfbfe2` along.
+- MM-5 (#18): pick the step count, or checkpoint and resume across Colab sessions, before the clean set is up. TODO(measure): loss at the chosen step count. ZP accepted the #1 restructure, which moves MM-5 and MM-6 to SP; it takes effect once SP agrees too.
 - #28 hasn't had an event since the Actions fix, so it has no CI run yet. A new push, or closing and reopening it, starts one.
 
 ### Blockers
