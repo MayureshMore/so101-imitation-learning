@@ -36,14 +36,14 @@ def run(*argv):
 def head_commit():
     try:
         return subprocess.run(
-            ["git", "rev-parse", "HEAD"], cwd=EVAL_DIR, capture_output=True, text=True, check=True
+            ["git", "rev-parse", "HEAD"], cwd=EVAL_DIR, capture_output=True, encoding="utf-8", check=True
         ).stdout.strip()
     except (OSError, subprocess.CalledProcessError):
         return "unknown"
 
 
 def write_trials(path, rows):
-    with path.open("w", newline="") as f:
+    with path.open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=evaltool.TRIAL_FIELDS)
         w.writeheader()
         w.writerows(rows)
@@ -99,7 +99,7 @@ class ProvenanceTest(TempDirTest):
         out = self.dir / "RESULTS.md"
         code, text, _ = run("report", trials, "--out", out)
         self.assertEqual(code, 0)
-        self.assertEqual(out.read_text(), text[:-1])  # stdout adds one newline
+        self.assertEqual(out.read_text(encoding="utf-8"), text[:-1])  # stdout adds one newline
         self.assertIn(f"| Code commit | `{head_commit()}`", text)
         self.assertIn(f"| Input SHA-256 | `{hashlib.sha256(trials.read_bytes()).hexdigest()}` |", text)
         self.assertIn("| Generated (UTC) | 1970-01-01T00:00:00Z |", text)
@@ -107,9 +107,16 @@ class ProvenanceTest(TempDirTest):
 
 
 class TrainRecordTest(TempDirTest):
+    def setUp(self):
+        super().setUp()
+        root = mock.patch.object(train_record, "REPO_ROOT", self.dir.resolve())  # the temp dir stands in for the repo
+        root.start()
+        self.addCleanup(root.stop)
+
     def args(self, **change):
-        config = self.dir / "act_clean50.json"
-        config.write_text("{}")
+        config = self.dir / "configs" / "act_clean50.json"
+        config.parent.mkdir(exist_ok=True)
+        config.write_text("{}", encoding="utf-8")
         a = {
             "--run": "act_clean50",
             "--config": config,
@@ -128,13 +135,36 @@ class TrainRecordTest(TempDirTest):
     def test_writes_every_field(self):
         code, out, err = run(*self.args(), "--extra", "seconds_per_1k_steps=412.5", "--extra", "gpu=T4")
         self.assertEqual(code, 0, err)
-        record = json.loads((self.dir / "train" / "act_clean50.json").read_text())
+        record = json.loads((self.dir / "train" / "act_clean50.json").read_text(encoding="utf-8"))
         self.assertEqual(list(record), train_record.FIELDS)
         self.assertEqual(record["commit"], head_commit())
         self.assertEqual(record["date"], "1970-01-01T00:00:00Z")
         self.assertEqual(record["seed"], 1000)
         self.assertEqual(record["steps"], 20000)
         self.assertEqual(record["extra"], {"seconds_per_1k_steps": 412.5, "gpu": "T4"})
+        self.assertEqual(record["config_path"], "configs/act_clean50.json")
+
+    def test_config_path_is_relative_to_the_repo_root(self):
+        argv = self.args(**{"--config": Path("act_clean50.json")})  # relative to the working directory below
+        with contextlib.chdir(self.dir / "configs"):
+            code, _, err = run(*argv)
+        self.assertEqual(code, 0, err)
+        record = json.loads((self.dir / "train" / "act_clean50.json").read_text(encoding="utf-8"))
+        self.assertEqual(record["config_path"], "configs/act_clean50.json")
+
+    def test_rejects_a_config_outside_the_repo(self):
+        with tempfile.TemporaryDirectory() as elsewhere:
+            config = Path(elsewhere) / "act_clean50.json"
+            config.write_text("{}", encoding="utf-8")
+            code, _, err = run(*self.args(**{"--config": config}))
+        self.assertEqual(code, 1)
+        self.assertIn("outside the repo", err)
+
+    def test_rejects_numbers_json_cannot_store(self):
+        for value in ("nan", "inf", "-Infinity"):
+            code, _, err = run(*self.args(), "--extra", f"loss={value}")
+            self.assertEqual(code, 1, value)
+            self.assertIn("not a finite number", err)
 
     def test_does_not_overwrite_without_force(self):
         self.assertEqual(run(*self.args())[0], 0)
@@ -152,6 +182,8 @@ class TrainRecordTest(TempDirTest):
             self.assertIn(text, err)
         self.assertIn("key=value", run(*self.args(), "--extra", "novalue")[2])
 
+
+class RepoRootTest(unittest.TestCase):
     def test_default_path_is_inside_the_repo(self):
         self.assertEqual(train_record.REPO_ROOT, EVAL_DIR.parent)
 
@@ -163,7 +195,7 @@ class RescoreTest(TempDirTest):
         self.out = self.dir / "rescore.csv"
 
     def picked(self):
-        with self.out.open() as f:
+        with self.out.open(newline="", encoding="utf-8") as f:
             return list(csv.DictReader(f))
 
     def test_picks_ten_in_order_with_blank_scores(self):
@@ -212,6 +244,86 @@ class RescoreTest(TempDirTest):
         self.assertEqual(code, 0)
         self.assertEqual(len(self.picked()), 5)
         self.assertIn("only 5 trials", err)
+
+
+class EncodingTest(TempDirTest):
+    """The arm laptop runs Windows, where files and pipes default to cp1252. Every command must use UTF-8."""
+
+    # Runs `evaltool.py <command>` as a script, in a fresh Python with REPO_ROOT pointed at the temp dir.
+    # -X warn_default_encoding (PEP 597) warns whenever a file or subprocess is opened without an encoding, and -W error
+    # turns that into a failure, so this catches a Windows-only bug on any OS.
+    CLI = (
+        "import runpy, sys; from pathlib import Path; import train_record; "
+        "train_record.REPO_ROOT = Path(sys.argv.pop(1)); sys.argv[0] = 'evaltool.py'; "
+        "runpy.run_path('evaltool.py', run_name='__main__')"
+    )
+
+    def cli(self, *argv):
+        command = [sys.executable, "-X", "warn_default_encoding", "-W", "error::EncodingWarning", "-c", self.CLI]
+        return subprocess.run(
+            [*command, str(self.dir.resolve()), *map(str, argv)],
+            cwd=EVAL_DIR,
+            capture_output=True,
+            encoding="utf-8",
+            env={**os.environ, "SOURCE_DATE_EPOCH": "0"},
+        )
+
+    def test_every_command_reads_and_writes_utf8(self):
+        trials = self.dir / "trials.csv"
+        rows = trial_rows()
+        rows[0]["notes"] = "cube nudged → bowl edge"
+        write_trials(trials, rows)
+        log = self.dir / "recording_log.csv"
+        with log.open("w", newline="", encoding="utf-8") as f:
+            w = csv.DictWriter(f, fieldnames=evaltool.LOG_FIELDS)
+            w.writeheader()
+            w.writerow({"dataset": "so101_cube_to_bowl_clean", "episode": 0, "spot": 1, "kept": "yes", "notes": "café"})
+        config = self.dir / "configs" / "act_clean50.json"
+        config.parent.mkdir()
+        config.write_text("{}", encoding="utf-8")
+        out = self.dir / "RESULTS.md"
+        commands = [
+            (
+                "schedule",
+                "--experiment",
+                "quality",
+                "--conditions",
+                "clean50",
+                "sloppy50",
+                "--append",
+                self.dir / "s.csv",
+            ),
+            ("report", trials, "--out", out),
+            ("rescore", trials, "--experiment", "quality", "--append", self.dir / "rescore.csv"),
+            ("demos", log),
+            (
+                "train-record",
+                "--run",
+                "act_clean50",
+                "--config",
+                config,
+                "--seed",
+                1000,
+                "--dataset",
+                "o/d",
+                "--dataset-revision",
+                "abc",
+                "--policy",
+                "o/p",
+                "--trackio-run",
+                "mm-act_clean50-s1000",
+                "--steps",
+                1,
+                "--ran-by",
+                "MM",
+                "--out",
+                self.dir / "train.json",
+            ),
+        ]
+        for argv in commands:
+            result = self.cli(*argv)
+            self.assertEqual(result.returncode, 0, f"{argv[0]}: {result.stderr}")
+        self.assertIn("≥", out.read_text(encoding="utf-8"))
 
 
 if __name__ == "__main__":

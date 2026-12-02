@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import re
 from pathlib import Path
 
@@ -42,10 +43,13 @@ def parse_extra(items: list[str]) -> dict[str, int | float | str]:
             fail([f"--extra '{item}' must look like key=value"])
         for cast in (int, float):
             try:
-                extra[key.strip()] = cast(value)
-                break
+                number = cast(value)
             except ValueError:
                 continue
+            if not math.isfinite(number):  # JSON has no NaN or Infinity
+                fail([f"--extra '{item}' is not a finite number"])
+            extra[key.strip()] = number
+            break
         else:
             extra[key.strip()] = value
     return extra
@@ -59,8 +63,11 @@ def build_record(args: argparse.Namespace) -> dict[str, object]:
         errors.append(f"--steps must be positive, got {args.steps}")
     if args.ran_by not in TEAM:
         errors.append(f"--ran-by must be one of {', '.join(TEAM)}")
-    if not args.config.exists():
+    config = args.config.resolve()
+    if not config.exists():
         errors.append(f"--config {args.config} does not exist; commit the training config first")
+    elif not config.is_relative_to(REPO_ROOT):
+        errors.append(f"--config {args.config} is outside the repo ({REPO_ROOT}); commit it to configs/ first")
     for name in ("dataset", "dataset_revision", "policy", "trackio_run"):
         if not getattr(args, name).strip():
             errors.append(f"--{name.replace('_', '-')} is empty")
@@ -72,7 +79,7 @@ def build_record(args: argparse.Namespace) -> dict[str, object]:
         "run": args.run,
         "commit": commit,
         "uncommitted_changes": dirty,
-        "config_path": args.config.as_posix(),
+        "config_path": config.relative_to(REPO_ROOT).as_posix(),  # the same from any working directory
         "seed": args.seed,
         "dataset_repo_id": args.dataset,
         "dataset_revision": args.dataset_revision,
@@ -92,7 +99,7 @@ def cmd_train_record(args: argparse.Namespace) -> None:
     if out.exists() and not args.force:
         fail([f"{out} already exists. Records are not overwritten; use a new --run name or pass --force."])
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(json.dumps(record, indent=2) + "\n")
+    out.write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
     print(f"wrote {out}")
     if record["uncommitted_changes"]:
         print("warning: the code has uncommitted changes, so this commit SHA does not fully describe it")

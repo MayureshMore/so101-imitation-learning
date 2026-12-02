@@ -18,7 +18,7 @@ def read_rows(path: Path) -> tuple[list[str], list[tuple[int, dict[str, str]]]]:
     """Return (header, [(line_number, row)]) with whitespace stripped from every value."""
     if not path.exists() or path.stat().st_size == 0:
         return [], []
-    with path.open(newline="") as f:
+    with path.open(newline="", encoding="utf-8") as f:
         reader = csv.DictReader(f)
         rows = []
         for row in reader:
@@ -75,13 +75,13 @@ def git_commit(cwd: Path | None = None) -> tuple[str, bool]:
     where = cwd or Path(__file__).resolve().parent
     try:
         sha = subprocess.run(
-            ["git", "rev-parse", "HEAD"], cwd=where, capture_output=True, text=True, check=True
+            ["git", "rev-parse", "HEAD"], cwd=where, capture_output=True, encoding="utf-8", check=True
         ).stdout.strip()
         status = subprocess.run(
             ["git", "status", "--porcelain", "--untracked-files=no"],
             cwd=where,
             capture_output=True,
-            text=True,
+            encoding="utf-8",
             check=True,
         ).stdout
     except (OSError, subprocess.CalledProcessError):

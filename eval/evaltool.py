@@ -26,6 +26,7 @@ Examples:
 from __future__ import annotations
 
 import argparse
+import sys
 
 import demos
 import rescore
@@ -52,4 +53,7 @@ def main(argv: list[str] | None = None) -> None:
 
 
 if __name__ == "__main__":
+    # A Windows pipe (Git Bash, `> file`) defaults to cp1252, which can't print the report's ≥ or –.
+    for stream in (sys.stdout, sys.stderr):
+        stream.reconfigure(encoding="utf-8")
     main()

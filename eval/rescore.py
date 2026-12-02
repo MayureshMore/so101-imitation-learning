@@ -59,7 +59,7 @@ def cmd_rescore(args: argparse.Namespace) -> None:
 
     new_file = not existing_header
     args.append.parent.mkdir(parents=True, exist_ok=True)
-    with args.append.open("a", newline="") as f:
+    with args.append.open("a", newline="", encoding="utf-8") as f:
         writer = csv.DictWriter(f, fieldnames=RESCORE_FIELDS)
         if new_file:
             writer.writeheader()

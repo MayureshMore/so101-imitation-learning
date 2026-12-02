@@ -219,7 +219,7 @@ def cmd_report(args: argparse.Namespace) -> None:
     text = "\n".join(out) + "\n"
     if args.out:
         args.out.parent.mkdir(parents=True, exist_ok=True)
-        args.out.write_text(text)
+        args.out.write_text(text, encoding="utf-8")
         print(f"wrote {args.out}", file=sys.stderr)
     print(text)
 
