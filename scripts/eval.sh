@@ -10,13 +10,15 @@
 #   scripts/eval.sh $HF_USER/act_clean50 quality_clean50 5 --resume=true   # next block
 #   scripts/eval.sh $HF_USER/act_clean50 generalization_lighting 5
 #
-# Start with the arm in the home pose. Between trials, the robot is held at the joint
-# positions it had when the command started.
+# Start with the arm in the home pose. With no teleop connected, the arm *moves* back to the
+# joint positions it had when the command started: over 1 s at the start of every reset (after
+# → or when a trial times out) and after ←, and over 3 s when Esc stops the run. Keep hands
+# clear until it stops. For a collision or a caught cable, cut power; don't press a key.
 # Run trials in the order printed by `eval/evaltool.py schedule`, one block at a time.
 # During the reset time, put the cube on the next scheduled spot.
 #
 # Keys:  →  end the trial once its outcome is clear, or end the reset early
-#        ←  redo the trial: only for a setup mistake (cube on the wrong spot), never because the policy failed
+#        ←  redo the trial: only for a setup mistake, never for anything the policy did (redo rule in docs/eval_protocol.md)
 #        Esc  stop and save
 #
 # --dataset.no_stamp=true keeps the name exactly as given. Without it, LeRobot 0.7 appends a

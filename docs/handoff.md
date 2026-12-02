@@ -2,6 +2,17 @@
 
 Updated at the end of every session. Newest session at the top.
 
+## 2026-12-01 · driver: SP
+
+### Done
+- SP-4 (#14), from ZP's review: the `scripts/eval.sh` header now says the arm *moves* back to its start pose (1 s at each reset and after ←, 3 s when Esc stops the run), hands clear until it stops, and cut power for a collision. The ← line points to the redo rule in `docs/eval_protocol.md`. Timings checked in LeRobot v0.7.0 `rollout/strategies/episodic.py` and `core.py`.
+
+### Next
+- SP: approve setup PR #28; then open the SP-1 to SP-4 PRs once the plan PR merges.
+
+### Blockers
+- Setup PR #28 still has no approval; MM's PRs #29 to #37 and all SP PRs wait on it.
+
 ## 2026-11-30 (4) · driver: SP
 
 ### Done
