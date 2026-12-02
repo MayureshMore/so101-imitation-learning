@@ -83,3 +83,15 @@ no choice yet), **Superseded by #N**.
 - **Date:** 2026-11-29 · **Proposed by:** MM · **Status:** Accepted by ZP, 2026-11-30
 - **Decision:** `EVAL_EPISODE_TIME_S` = 1.5 × the longest kept episode in the clean set, rounded up to the next 5 s. SP sets it once the clean set is recorded, and it doesn't change for the rest of the project.
 - **Why:** The limit should come from how long the task actually takes, not from a guess. The scaffold's 30 s is a placeholder until then.
+
+## D13. Training length for `act_clean50` and `act_sloppy50`
+
+- **Date:** 2026-12-01 · **Proposed by:** MM · **Status:** Proposed
+- **Problem:** LeRobot's ACT default is 100k steps at batch size 8. The pipeline test (#12, `results/train/act_pipeline_test.json`) measured 575.5 s per 1k steps on a free Colab T4, so 100k steps would take about 16 h. The free Colab session in that test was offered about 3 h 50 min, and the runtime's disk is wiped when it ends.
+- **Options:**
+  1. **20k steps, one free session per model.** About 3 h 12 min of training at the measured speed, which leaves about 38 min of that session for the install, the dataset download and the push. A session cut short loses the run, which is then trained again from the start.
+  2. **100k steps, checkpoint and resume across sessions.** About 5 sessions per model, with checkpoints saved off the runtime (Drive or the Hub) and `--resume=true`. Not tested yet, and the notebook doesn't do it.
+  3. **100k steps on a paid GPU.** Costs money; nobody has asked for a budget.
+- **Proposed decision:** Option 1. Both models train with `--steps=20000 --batch_size=8 --save_freq=20000`, seed 1000 (D7), using the same notebook and commit, so the only difference between them is the dataset.
+- **Why:** It fits one free session at the speed we measured, it needs no new code, and it keeps both runs identical, which matters more for the `quality` comparison than the absolute step count.
+- **Check before ZP-9:** TODO(measure): the training loss curve of `act_clean50`. If it is still falling steeply at 20k, raise the step count for both models (option 2) before any trial runs, never for one of them.

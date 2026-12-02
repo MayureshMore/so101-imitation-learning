@@ -4,8 +4,9 @@
 #
 # Usage: scripts/train.sh <dataset> <run_name> [policy_type] [extra lerobot-train flags]
 #   <dataset> is a dataset name under HF_USER, or a full Hub repo id.
-#   scripts/train.sh so101_cube_to_bowl_clean act_clean50
-#   scripts/train.sh so101_cube_to_bowl_sloppy act_sloppy50
+#   scripts/train.sh so101_cube_to_bowl_clean act_clean50 act --steps=20000 --batch_size=8 --save_freq=20000
+#   scripts/train.sh so101_cube_to_bowl_sloppy act_sloppy50 act --steps=20000 --batch_size=8 --save_freq=20000
+#   (20k steps is the proposed length in D13; use the same flags for both models.)
 #   scripts/train.sh lerobot/svla_so101_pickplace act_pipeline_test act --steps=2000
 #
 # Keep the steps, batch size and seed the same across runs you compare (D7: seed 1000).

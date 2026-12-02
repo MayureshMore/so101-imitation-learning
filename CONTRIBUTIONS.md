@@ -79,6 +79,10 @@ Entries say when someone worked inside another person's workstream.
   with no tag, and lists of missed and untagged-but-flagged episodes. It checks the scan
   columns against the contract in `robot-demo-qc/README.md` and refuses episode lists that
   don't match the log. 7 new tests. Running it waits for both datasets and P2's scan.
+- **2026-12-01, training length proposal (#18, D13).** Proposed 20k steps at batch size 8 for
+  both models, from the speed measured in #12, so each run fits one free Colab session; the
+  options and the check on the loss curve are in `docs/decisions.md`. `scripts/train.sh` usage
+  shows the flags; its `CHECK_ONLY=1` argument check passes with them.
 - **2026-11-29, not yet committed:** an audit of the scripts against LeRobot v0.7.0, and a
   prototype demo-quality checker that belongs to P2. Both are described in `docs/handoff.md`
   and go to their owners through issues.

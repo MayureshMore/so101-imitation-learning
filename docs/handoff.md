@@ -24,12 +24,14 @@ Updated at the end of every session. Newest session at the top.
 - Two branches stacked on `mm/feat/colab-pipeline`. Both add tooling only; the issues stay open until the trials exist.
   - `mm/feat/scorer-agreement` (#24): `report --rescore results/rescore.csv` adds the share of trials scored the same, Cohen's kappa and a disagreement table to `RESULTS.md`. New `eval/agreement.py`, 9 tests.
   - `mm/feat/model-card` (#25): `model-card` writes a model's Hub card from its training record and config, the scored trials, the rescore and the recording log, in the layout of `docs/model_card.md`. `--draft` writes `TODO(measure)` for values not measured yet. New `eval/model_card.py`, 7 tests.
+- `mm/docs/training-steps` (#18): D13 proposes 20k steps at batch size 8 for both models. `CHECK_ONLY=1 scripts/train.sh` passes with those flags.
 - New code reads and writes files as UTF-8, as in #30's fix for Windows. 36 tests pass on the second branch, and pre-commit passes on every changed file.
 
 ### Next
 - Rebase both with the rest of the stack as #29–#32 merge.
 - Once the trials are scored: `rescore`, then `report --rescore` (#24); `model-card` for both models, then `hf upload` (#25).
 - #18 (training) and #19 (QC scan) move to SP under the restructure on #1, once SP agrees.
+- D13 needs the lead's yes.
 
 ### Blockers
 - Both issues wait on the trials (ZP-9, ZP-10) and SP's scores (SP-6, SP-7).
