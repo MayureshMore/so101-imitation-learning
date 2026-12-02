@@ -101,15 +101,15 @@ no choice yet), **Superseded by #N**.
   4. covers no cube spot and doesn't block the path from any spot to the bowl.
   If both sides pass, take the one farther from the spots. If neither passes, reduce the shift in steps of 10 mm until one does, but never so far that the new outline overlaps the old one. If that happens, tell SP before any trial runs: a partial overlap is a different experiment.
 - **Why no overlap:** with an overlapping bowl, a policy that ignores the camera and drops the cube at the memorised place could still succeed. With no overlap, success means the policy found the bowl.
-- **Repeating it each block:** mark the new position with two small corner ticks on the far side of the bowl, outside both camera views where possible. Lay them before the first `generalization` trial, so all three conditions share the same marks. Photo: `media/scene_bowl_moved.jpg` (top-down, bowl in the new position, ruler in frame).
+- **Repeating it each block:** mark the new position with two small corner ticks on the far side of the bowl, outside both camera views where possible. Lay them at ZP-5 (#11), before the clean and sloppy sets are recorded, and leave them for the rest of P1, so the demos and all three conditions see the same marks. Photo: `media/scene_bowl_moved.jpg` (top-down, bowl in the new position, ruler in frame).
 
 ### `lighting`
 
 - **What changes:** one extra light. The room lighting stays as in SOP §2, and nothing else moves.
-- **Where:** a desk lamp on one side of the table, pointed at the centre of the cube spots, so the cube and bowl cast clearly different shadows from the recording scene. Lamp: TODO(measure) (model and bulb), side: TODO(measure), distance from the arm base: TODO(measure) mm, bulb height above the table: TODO(measure) mm.
+- **Where:** a desk lamp on one side of the table, pointed at the centre of the cube spots, so the cube and bowl cast clearly different shadows from the recording scene. Lamp: TODO(measure) (model and bulb), side: left, as seen from the front camera (ZP, #5), distance from the arm base: TODO(measure) mm, bulb height above the table: TODO(measure) mm.
 - **Constraints:**
   - The lamp itself is never visible in either camera, including the wrist camera while ZP teleoperates over all five spots and the bowl.
-  - It stays in place, switched off, during `normal` and `bowl_moved` trials, so moving it doesn't take time and can't shift it between blocks.
+  - It stays in place, switched off, from ZP-5 on: while the demos are recorded and during `normal` and `bowl_moved` trials, so moving it doesn't take time and can't shift it between blocks.
   - No direct sun, as in the SOP. Camera settings are the same as when the clean set was recorded; don't adjust them for this condition.
 - **Repeating it each session:**
   - Tape the lamp's base and mark the head's angle.
@@ -119,5 +119,5 @@ no choice yet), **Superseded by #N**.
 ### Fallback and consequences
 
 - **If the clean set is late** (D9: `normal` plus one change): keep `bowl_moved`. Its setup is a measured distance, so it's the more exactly repeatable of the two, and it tests whether the policy looks at the bowl at all.
-- **Known confound:** the corner ticks for `bowl_moved` appear in all three conditions but not in the clean demos. Keeping them small and outside the camera views limits this; any ticks that are visible are noted in the results.
+- **Scene marks are in the demos too:** the `bowl_moved` corner ticks and the lamp (switched off) go in at ZP-5, before any demo is recorded. So the only things that differ from the demos are the bowl's position in `bowl_moved` and the lamp being on in `lighting` (ZP's suggestion on #5).
 - **Once ZP confirms:** ZP fills the `TODO(measure)` values at ZP-5 (#11), with the photos, and accepts this entry as lead. It doesn't change during the experiment.
