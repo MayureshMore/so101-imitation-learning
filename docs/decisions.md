@@ -5,8 +5,8 @@ D12, a workstream owner can accept a decision that only affects their own workst
 ZP can object within 48 h.
 Changing a decision needs a new entry that says why; don't edit an old one.
 
-Status values: **Proposed** (needs the lead's yes), **Accepted**, **Open** (options listed,
-no choice yet), **Superseded by #N**.
+Status values: **Proposed** (needs the lead's yes, or the owner's for a decision inside one
+workstream, D12), **Accepted**, **Open** (options listed, no choice yet), **Superseded by #N**.
 
 ---
 
