@@ -9,6 +9,7 @@
 #   scripts/train.sh lerobot/svla_so101_pickplace act_pipeline_test act --steps=2000
 #
 # Keep the steps, batch size and seed the same across runs you compare (D7: seed 1000).
+# Set the seed with SEED=, never --seed: the Trackio run name and the training record use SEED.
 # The Trackio run is named <initials>-<run_name>-s<seed>, e.g. mm-act_clean50-s1000 (D2).
 # Runs go to Trackio's local database (TRACKIO_DIR, or ~/.cache/huggingface/trackio). D2: no
 # Space, because free Hugging Face orgs can't host one, so copy the database off Colab after
@@ -40,6 +41,14 @@ case "$RAN_BY" in
     exit 1
     ;;
 esac
+for arg in "$@"; do
+  case "$arg" in
+    --seed | --seed=*)
+      echo "train.sh: set SEED=<n> instead of passing $arg; the Trackio run name uses SEED (now $SEED)." >&2
+      exit 1
+      ;;
+  esac
+done
 [[ "$dataset" == */* ]] || dataset="$HF_USER/$dataset"
 initials="$(printf '%s' "$RAN_BY" | tr '[:upper:]' '[:lower:]')"
 trackio_run="$initials-$run_name-s$SEED"
