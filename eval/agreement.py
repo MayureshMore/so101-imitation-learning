@@ -154,6 +154,10 @@ def section(pairs: list[dict[str, str]], pending: int) -> list[str]:
         "Kappa corrects the agreement for matches expected by chance; 1 is perfect, 0 is chance level. "
         "It is undefined when both scorers gave every trial the same outcome. With 10 trials per "
         "experiment it is a rough check of the rubric, not a precise estimate.",
+        "",
+        '"Same failure mode" looks only at trials neither scorer called a success, and compares the failure '
+        "mode alone: `partial (missed_grasp)` and `fail (missed_grasp)` count as the same mode. That pair "
+        'still counts as a different outcome under "Same outcome".',
     ]
 
     disagreements = [

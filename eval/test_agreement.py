@@ -87,6 +87,20 @@ class ReportAgreementTest(TempDirTest):
         self.assertIn(f"| Rescore SHA-256 | `{hashlib.sha256(self.rescore_path.read_bytes()).hexdigest()}` |", text)
         self.assertLess(text.index("## Comparisons"), text.index("## Scorer agreement"))
 
+    def test_same_failure_mode_ignores_partial_vs_fail(self):
+        picked = self.trials[:10]
+        rows = [rescore_row(t) for t in picked]
+        self.assertEqual(picked[0]["outcome"], "partial")
+        rows[0] = rescore_row(picked[0], outcome="fail")  # same failure mode, different outcome
+        write_rescore(self.rescore_path, rows)
+
+        code, text, err = self.report()
+        self.assertEqual(code, 0, err)
+        both = sum(t["outcome"] != "success" for t in picked)
+        self.assertIn("| quality | 10 | 9/10 | 90% |", text)
+        self.assertIn(f"| {both}/{both} |", text)
+        self.assertIn("`partial (missed_grasp)` and `fail (missed_grasp)` count as the same mode", text)
+
     def test_full_agreement_and_pending_rows(self):
         rows = [rescore_row(t) for t in self.trials[:6]]
         rows += [rescore_row(t, outcome="", mode="") for t in self.trials[6:10]]
