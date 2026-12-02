@@ -56,13 +56,14 @@ X of 10. Protocol, raw trial data and the provenance of every number: GITHUB_REP
 ## Use
 
 Run it with `lerobot-rollout` (LeRobot v0.7.0). The robot, camera names and resolution must
-match training.
+match training. Record to your own dataset: without `--dataset.no_stamp`, LeRobot adds a
+timestamp to its name, so a rerun never writes into an earlier one.
 
 ```bash
 lerobot-rollout --strategy.type=episodic --policy.path=MSZ-Robotics/act_clean50 \
   --robot.type=so101_follower --robot.port=<port> --robot.id=<id> \
   --robot.cameras="<same camera names and resolution as training>" \
-  --dataset.repo_id=<user>/eval_quality_clean50 --dataset.no_stamp=true \
+  --dataset.repo_id=<your-org>/eval_act_clean50 \
   --dataset.num_episodes=20 --dataset.single_task="Put the cube in the bowl"
 ```
 

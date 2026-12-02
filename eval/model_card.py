@@ -126,8 +126,7 @@ def render(args: argparse.Namespace) -> tuple[str, list[str]]:
     card = Card(args.draft)
     rec = load_record(args.train_record)
     extra = rec.get("extra", {})
-    org = rec["policy_repo_id"].split("/")[0]
-    eval_name = f"eval_{args.experiment}_{args.condition}"
+    model = rec["policy_repo_id"].split("/")[-1]
 
     config = card.get("config", lambda: load_config(rec))
     cams = card.get("cameras", lambda: cameras(config)) if config else None
@@ -150,8 +149,11 @@ def render(args: argparse.Namespace) -> tuple[str, list[str]]:
         not_success = [t for t in trials if t["outcome"] != "success"]
         modes = Counter(t["mode"] for t in not_success)
         if modes:
-            mode, count = modes.most_common(1)[0]
-            common_failure = f"`{mode}` ({count} of the {len(not_success)} trials that were not a success)"
+            top = max(modes.values())
+            tied = [f"`{m}`" for m in sorted(m for m, c in modes.items() if c == top)]  # every mode that ties
+            names = tied[0] if len(tied) == 1 else ", ".join(tied[:-1]) + " and " + tied[-1]
+            of = f"of the {len(not_success)} trials that were not a success"
+            common_failure = f"{names} ({top} {of})" if len(tied) == 1 else f"{names}, tied with {top} each {of}"
         else:
             common_failure = "none; every trial was a success"
     else:
@@ -191,7 +193,12 @@ def render(args: argparse.Namespace) -> tuple[str, list[str]]:
         f"{secs / 60:.1f} min per 1k steps" if secs else f"{TODO} per 1k steps"
     )
     commit = f"`{rec['commit'][:12]}`" + (" (with uncommitted changes)" if rec.get("uncommitted_changes") else "")
-    space = extra.get("trackio_space") or "local database"
+    space = str(extra.get("trackio_space") or "none")
+    curves = (
+        "in a local Trackio database kept outside git (D2: no Space)"
+        if space.startswith("none")
+        else f"on the Trackio Space `{space}`"
+    )
     dataset = rec["dataset_repo_id"]
     url = args.repo_url or repo_url() or TODO
 
@@ -237,17 +244,19 @@ def render(args: argparse.Namespace) -> tuple[str, list[str]]:
         f"| Hardware | {hardware} |",
         f"| Trained by, date | {rec['ran_by']}, {rec['date'][:10]} |",
         f"| Code commit | {commit} (training record: `results/train/{rec['run']}.json`) |",
-        f"| Training curves | Trackio run `{rec['trackio_run']}` ({space}) |",
+        f"| Training curves | Trackio run `{rec['trackio_run']}`, {curves} |",
         "",
         "## Use",
         "",
-        "Run it with `lerobot-rollout`. The robot, camera names and resolution must match training.",
+        "Run it with `lerobot-rollout`. The robot, camera names and resolution must match training. Record to "
+        "your own dataset: without `--dataset.no_stamp`, LeRobot adds a timestamp to its name, so a rerun never "
+        "writes into an earlier one.",
         "",
         "```bash",
         f"lerobot-rollout --strategy.type=episodic --policy.path={rec['policy_repo_id']} \\",
         "  --robot.type=so101_follower --robot.port=<port> --robot.id=<id> \\",
         '  --robot.cameras="<same camera names and resolution as training>" \\',
-        f"  --dataset.repo_id={org}/{eval_name} --dataset.no_stamp=true \\",
+        f"  --dataset.repo_id=<your-org>/eval_{model} \\",
         f'  --dataset.num_episodes={v(n)} --dataset.single_task="Put the cube in the bowl"',
         "```",
         "",

@@ -105,10 +105,42 @@ class ModelCardTest(TempDirTest):
         self.assertIn("| Steps / batch size | 20000 / 8 |", text)
         self.assertIn("| Hardware | Tesla T4 GPU, 9.6 min per 1k steps |", text)
         self.assertIn("| Code commit | `0123456789ab` (training record: `results/train/act_clean50.json`) |", text)
-        self.assertIn("--dataset.repo_id=MSZ-Robotics/eval_quality_clean50", text)
+        self.assertIn("--dataset.repo_id=<your-org>/eval_act_clean50 \\", text)
+        self.assertNotIn("MSZ-Robotics/eval_", text)  # never point a public card at our trial datasets
+        self.assertNotIn("--dataset.no_stamp=true", text)  # a stamped name can't collide with an earlier run
+        self.assertIn("| Training curves | Trackio run `mm-act_clean50-s1000`, in a local Trackio database", text)
         self.assertIn("`normal` 6/20 (30%), `lighting` 6/20 (30%), `bowl_moved` 6/20 (30%)", text)
         self.assertIn("Most common failure: `missed_grasp` (14 of the 14 trials that were not a success)", text)
         self.assertIn("https://github.com/example/so101", text)
+
+    def test_lists_every_tied_failure_mode(self):
+        rows = [dict(r) for r in self.quality]
+        not_success = [r for r in rows if r["condition"] == "clean50" and r["outcome"] != "success"]
+        for r in not_success[::2]:
+            r["failure_mode"] = "dropped_cube"
+        write_trials(self.trials_path, rows + self.gen)
+        code, text, err = self.card()
+        self.assertEqual(code, 0, err)
+        self.assertIn(
+            "Most common failure: `dropped_cube` and `missed_grasp`, tied with 7 each of the 14 trials that were not "
+            "a success",
+            text,
+        )
+
+    def test_training_curves_row(self):
+        for space, expected in [
+            (None, "in a local Trackio database kept outside git (D2: no Space)"),
+            ("none (D2)", "in a local Trackio database kept outside git (D2: no Space)"),
+            ("none (Space creation refused: HTTP 402)", "in a local Trackio database kept outside git (D2: no Space)"),
+            ("MSZ-Robotics/so101-training", "on the Trackio Space `MSZ-Robotics/so101-training`"),
+        ]:
+            extra = {"seconds_per_1k_steps": 575.5, "gpu": "Tesla T4", "lerobot": "v0.7.0"}
+            if space is not None:
+                extra["trackio_space"] = space
+            self.write_record(extra=extra)
+            code, text, err = self.card()
+            self.assertEqual(code, 0, err)
+            self.assertIn(f"| Training curves | Trackio run `mm-act_clean50-s1000`, {expected} |", text)
 
     def test_layout_matches_the_template(self):
         code, text, err = self.card()
