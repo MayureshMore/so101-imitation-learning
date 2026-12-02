@@ -2,7 +2,8 @@
 """Schedule, score and summarise SO-101 evaluation trials. Uses only the standard library.
 
   schedule  append a balanced, randomised trial order to results/trials.csv
-  report    summary, success by spot, failure modes and pairwise comparisons (Markdown)
+  report    summary, success by spot, failure modes and pairwise comparisons (Markdown);
+            with --rescore, also how well the blind second scorer agreed (Cohen's kappa)
   demos     summarise results/recording_log.csv: episodes per spot, re-records, flaw tags
   rescore   pick trials for a second, blind scorer and append them to results/rescore.csv
   train-record  write results/train/<run>.json for one training run
@@ -10,7 +11,7 @@
 Examples:
   python eval/evaltool.py schedule --experiment quality --conditions clean50 sloppy50 \\
       --trials 20 --spots 5 --seed 1 --append results/trials.csv
-  python eval/evaltool.py report results/trials.csv --out results/RESULTS.md
+  python eval/evaltool.py report results/trials.csv --rescore results/rescore.csv --out results/RESULTS.md
   python eval/evaltool.py demos results/recording_log.csv
   python eval/evaltool.py rescore results/trials.csv --experiment quality --seed 1 \\
       --append results/rescore.csv
@@ -19,6 +20,7 @@ Examples:
 # Command-line entry point only. Each subcommand lives in its owner's module:
 #   schedule.py      SP (trial protocol, trials.csv schema)
 #   stats.py         MM (report, Wilson interval, Fisher exact test)
+#   agreement.py     MM (scorer agreement for report --rescore, Cohen's kappa)
 #   demos.py         ZP (recording log summary)
 #   rescore.py       MM (second-scorer pick)
 #   train_record.py  MM (training-run provenance)
