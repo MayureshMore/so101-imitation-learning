@@ -7,13 +7,18 @@ license: apache-2.0
 ---
 
 <!--
-Copy this into the README.md of the model repo on the Hub, and fill every X.
-Every value comes from a file in the GitHub repo, never from memory:
-  training rows      results/train/<run>.json (written by `evaltool train-record`)
-  result rows        results/RESULTS.md (written by `evaltool report`)
-  failure modes      docs/failure_analysis.md
-For act_sloppy50, change the dataset to so101_cube_to_bowl_sloppy and the eval name to
-eval_quality_sloppy50.
+The layout of each model's Hub card. Don't fill the Xs by hand: `evaltool model-card` writes
+the card from the files in the GitHub repo, and a test checks that its sections match this file.
+  training rows      results/train/<run>.json (written by `evaltool train-record`) and its config
+  result rows        results/trials.csv and results/rescore.csv (as in `evaltool report`)
+  episode count      results/recording_log.csv
+For example:
+  python eval/evaltool.py model-card results/train/act_clean50.json --experiment quality \
+      --condition clean50 --generalization generalization --out results/model_cards/act_clean50.md
+  python eval/evaltool.py model-card results/train/act_sloppy50.json --experiment quality \
+      --condition sloppy50 --out results/model_cards/act_sloppy50.md
+Then upload it as the model repo's README.md:
+  hf upload <hf-org>/act_clean50 results/model_cards/act_clean50.md README.md
 -->
 
 # ACT policy: SO-101 cube to bowl
@@ -51,13 +56,14 @@ X of 10. Protocol, raw trial data and the provenance of every number: GITHUB_REP
 ## Use
 
 Run it with `lerobot-rollout` (LeRobot v0.7.0). The robot, camera names and resolution must
-match training.
+match training. Record to your own dataset: without `--dataset.no_stamp`, LeRobot adds a
+timestamp to its name, so a rerun never writes into an earlier one.
 
 ```bash
 lerobot-rollout --strategy.type=episodic --policy.path=MSZ-Robotics/act_clean50 \
   --robot.type=so101_follower --robot.port=<port> --robot.id=<id> \
   --robot.cameras="<same camera names and resolution as training>" \
-  --dataset.repo_id=<user>/eval_quality_clean50 --dataset.no_stamp=true \
+  --dataset.repo_id=<your-org>/eval_act_clean50 \
   --dataset.num_episodes=20 --dataset.single_task="Put the cube in the bowl"
 ```
 

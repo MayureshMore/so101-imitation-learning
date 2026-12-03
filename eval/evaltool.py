@@ -7,6 +7,7 @@
   demos     summarise results/recording_log.csv: episodes per spot, re-records, flaw tags
   rescore   pick trials for a second, blind scorer and append them to results/rescore.csv
   train-record  write results/train/<run>.json for one training run
+  model-card    write a model's Hugging Face card from results/
 
 Examples:
   python eval/evaltool.py schedule --experiment quality --conditions clean50 sloppy50 \\
@@ -15,6 +16,8 @@ Examples:
   python eval/evaltool.py demos results/recording_log.csv
   python eval/evaltool.py rescore results/trials.csv --experiment quality --seed 1 \\
       --append results/rescore.csv
+  python eval/evaltool.py model-card results/train/act_clean50.json --experiment quality \\
+      --condition clean50 --generalization generalization --out results/model_cards/act_clean50.md
 """
 
 # Command-line entry point only. Each subcommand lives in its owner's module:
@@ -24,6 +27,7 @@ Examples:
 #   demos.py         ZP (recording log summary)
 #   rescore.py       MM (second-scorer pick)
 #   train_record.py  MM (training-run provenance)
+#   model_card.py    MM (model cards from results/)
 #   common.py        shared helpers, including provenance
 from __future__ import annotations
 
@@ -31,6 +35,7 @@ import argparse
 import sys
 
 import demos
+import model_card
 import rescore
 import schedule
 import stats
@@ -50,6 +55,7 @@ def main(argv: list[str] | None = None) -> None:
     demos.add_parser(sub)
     rescore.add_parser(sub)
     train_record.add_parser(sub)
+    model_card.add_parser(sub)
     args = parser.parse_args(argv)
     args.func(args)
 
