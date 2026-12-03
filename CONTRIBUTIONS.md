@@ -17,6 +17,11 @@ Entries say when someone worked inside another person's workstream.
 
 - Lead: owns scope, `docs/decisions.md` and merges.
 - **2026-11-30, decisions (#1).** Accepted D1–D4 and D6–D10 as lead. Chose no Trackio Space for D2 (local database copied off Colab), accepted Colab's Python 3.13 in D1, and set `<hf-org>` to `MSZ-Robotics` in D4.
+- **2026-12-03, `qc-compare` fixes from my review of #37 (in MM's workstream).** Every check
+  the P2 scan ran now gets a column, read from its `t_<check>` columns, so checks that never
+  fired still show; the scan's threshold profile is recorded in the provenance; and one shared
+  `is_kept()` in `eval/common.py` replaces the three different "kept" checks in `demos`,
+  `model-card` and `qc-compare`. 4 new tests.
 
 ## Mayuresh More (MM)
 

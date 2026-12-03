@@ -41,7 +41,7 @@ def write_log(path, extra=()):
             w.writerow(row)
 
 
-def write_scan(path, dataset, flags, episodes=range(10), header=None):
+def write_scan(path, dataset, flags, episodes=range(10), header=None, extra=None):
     with path.open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=header or [*qc_compare.SCAN_FIELDS, "appended_later"])
         w.writeheader()
@@ -54,9 +54,14 @@ def write_scan(path, dataset, flags, episodes=range(10), header=None):
                     "source": "human",
                     "flags": flags.get(ep, ""),
                     "tool_commit": "abc1234",
+                    **(extra or {}),
                 }
             )
             w.writerow({k: v for k, v in row.items() if k in w.fieldnames})
+
+
+# The columns P2's scan appends after the contract: one t_<check> per check it ran, and the profile.
+P2_APPENDED = ["n_flags", "t_idle", "t_jerk", "t_regrasps", "t_camera", "profile"]
 
 
 class QcCompareTest(TempDirTest):
@@ -86,6 +91,53 @@ class QcCompareTest(TempDirTest):
         self.assertLess(text.index("| `hesitation` |"), text.index("| `approach_angle` |"))
         self.assertIn(f"| {CLEAN} | 10 | 1/10 |", text)
         self.assertIn(f"| {SLOPPY} | 10 | 7/10 |", text)
+
+    def test_checks_that_never_fired_still_get_a_column(self):
+        header = [*qc_compare.SCAN_FIELDS, *P2_APPENDED]
+        write_scan(self.clean, CLEAN, CLEAN_FLAGS, header=header)
+        write_scan(self.sloppy, SLOPPY, SLOPPY_FLAGS, header=header)
+        code, text, err = self.compare()
+        self.assertEqual(code, 0, err)
+        # `camera` ran (t_camera) but never fired.
+        self.assertIn("| Episodes | `camera` | `idle` | `jerk` | `regrasps` | any check |", text)
+        self.assertIn("| `hesitation` | 0/5 | 5/5 | 0/5 | 1/5 | 5/5 |", text)
+        self.assertIn("including checks that never fired", text)
+
+    def test_says_when_unfired_checks_may_be_missing(self):
+        # The default test scans have no t_<check> columns.
+        code, text, _ = self.compare()
+        self.assertEqual(code, 0)
+        self.assertIn("Only checks that fired at least once have a column", text)
+
+    def test_records_the_threshold_profile(self):
+        header = [*qc_compare.SCAN_FIELDS, *P2_APPENDED]
+        write_scan(self.clean, CLEAN, CLEAN_FLAGS, header=header, extra={"profile": "so101_p1"})
+        write_scan(self.sloppy, SLOPPY, SLOPPY_FLAGS, header=header, extra={"profile": "so101_p1"})
+        code, text, err = self.compare()
+        self.assertEqual(code, 0, err)
+        self.assertIn("| P2 threshold profile | `so101_p1` |", text)
+        # Without the column the report says so instead of leaving it out.
+        write_scan(self.clean, CLEAN, CLEAN_FLAGS)
+        write_scan(self.sloppy, SLOPPY, SLOPPY_FLAGS)
+        self.assertIn("| P2 threshold profile | not recorded in the scan |", self.compare()[1])
+
+    def test_kept_means_the_same_in_every_command(self):
+        import common
+        import model_card
+
+        for value in ("yes", "YES", " y ", "true", "1", "kept"):
+            self.assertTrue(common.is_kept(value), value)
+        for value in ("redo", "no", "", "0"):
+            self.assertFalse(common.is_kept(value), value)
+        # A log that spells "kept" as "true" counts the same in qc-compare and model-card.
+        log = self.dir / "true_log.csv"
+        with log.open("w", newline="", encoding="utf-8") as f:
+            w = csv.DictWriter(f, fieldnames=demos.LOG_FIELDS)
+            w.writeheader()
+            for ep in range(10):
+                w.writerow({"dataset": CLEAN, "episode": ep, "spot": ep % 5 + 1, "kept": "true", "flaws": ""})
+        self.assertEqual(model_card.episodes(log, f"{ORG}/{CLEAN}"), 10)
+        self.assertEqual(len(qc_compare.load_log(log)[0]), 10)
 
     def test_lists_misses_and_flags_without_a_tag(self):
         code, text, _ = self.compare()

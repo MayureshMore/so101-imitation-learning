@@ -10,7 +10,7 @@ import statistics
 from collections import Counter
 from pathlib import Path
 
-from common import fail, md_table, parse_float, parse_spot, read_rows
+from common import fail, is_kept, md_table, parse_float, parse_spot, read_rows
 
 LOG_FIELDS = ["dataset", "episode", "spot", "kept", "flaws", "duration_s", "notes"]
 
@@ -37,9 +37,9 @@ def cmd_demos(args: argparse.Namespace) -> None:
 
     out = ["# Recording log summary", ""]
     for name, rows in datasets.items():
-        is_kept = [r["kept"].lower() in ("yes", "y", "true", "1", "kept") for r in rows]
-        kept = [r for r, k in zip(rows, is_kept, strict=True) if k]
-        redo = [r for r, k in zip(rows, is_kept, strict=True) if not k]
+        kept_flags = [is_kept(r["kept"]) for r in rows]
+        kept = [r for r, k in zip(rows, kept_flags, strict=True) if k]
+        redo = [r for r, k in zip(rows, kept_flags, strict=True) if not k]
         spot_counts = Counter(r["_spot"] for r in kept)
         spots = sorted(set(spot_counts) | {r["_spot"] for r in rows})
         flaws = Counter(tag.strip() for r in kept for tag in r.get("flaws", "").split(";") if tag.strip())

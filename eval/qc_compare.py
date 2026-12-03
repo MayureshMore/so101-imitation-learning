@@ -15,7 +15,7 @@ import argparse
 import sys
 from pathlib import Path
 
-from common import fail, git_commit, md_table, read_rows, sha256_file, utc_now
+from common import fail, git_commit, is_kept, md_table, read_rows, sha256_file, utc_now
 
 # robot-demo-qc/README.md, "Scan CSV schema (interface contract)", in order.
 SCAN_FIELDS = [
@@ -44,7 +44,10 @@ SCAN_FIELDS = [
 ]
 # docs/SOP.md section 7.
 FLAW_TAGS = ("hesitation", "regrasp", "uneven_speed", "approach_angle", "path_detour")
-KEPT = ("yes", "y", "true", "1", "kept")  # as in `demos`
+# P2's scan appends one `t_<check>` column per check it ran (the check's worst moment). They are
+# not part of the contract, so they are optional here; when present they name every check that
+# ran, including ones that never fired.
+CHECK_TIME_PREFIX = "t_"
 
 
 def _split(value: str) -> set[str]:
@@ -61,7 +64,7 @@ def load_log(path: Path) -> tuple[dict[tuple[str, int], set[str]], list[str]]:
         fail([f"{path} is missing column(s): {', '.join(missing)}"])
     episodes, errors, warnings = {}, [], []
     for line, r in raw:
-        if r["kept"].lower() not in KEPT:
+        if not is_kept(r["kept"]):
             continue
         where = f"{path.name}:{line}"
         if not r["episode"].isdigit():
@@ -80,7 +83,8 @@ def load_log(path: Path) -> tuple[dict[tuple[str, int], set[str]], list[str]]:
     return episodes, warnings
 
 
-def load_scan(path: Path) -> list[dict[str, str]]:
+def load_scan(path: Path) -> tuple[list[str], list[dict[str, str]]]:
+    """Return (header, rows) of one scan CSV."""
     header, raw = read_rows(path)
     if not raw:
         fail([f"{path} has no rows"])
@@ -91,7 +95,7 @@ def load_scan(path: Path) -> list[dict[str, str]]:
                 f"expected the columns to start with {SCAN_FIELDS}, got {header}"
             ]
         )
-    return [r for _, r in raw]
+    return header, [r for _, r in raw]
 
 
 def compare(log_csv: Path, scan_csvs: list[Path]) -> tuple[str, list[str]]:
@@ -99,8 +103,15 @@ def compare(log_csv: Path, scan_csvs: list[Path]) -> tuple[str, list[str]]:
     errors: list[str] = []
     flags: dict[tuple[str, int], set[str]] = {}
     tool_commits: set[str] = set()
+    profiles: set[str] = set()
+    ran: set[str] = set()  # checks named by the appended t_<check> columns
+    every_scan_lists_checks = True
     for path in scan_csvs:
-        for r in load_scan(path):
+        header, scan_rows = load_scan(path)
+        listed = {c[len(CHECK_TIME_PREFIX) :] for c in header[len(SCAN_FIELDS) :] if c.startswith(CHECK_TIME_PREFIX)}
+        ran |= listed
+        every_scan_lists_checks &= bool(listed)
+        for r in scan_rows:
             name = r["dataset"].split("/")[-1]
             if not r["episode_index"].isdigit():
                 errors.append(f"{path.name}: episode_index '{r['episode_index']}' is not a whole number")
@@ -112,6 +123,8 @@ def compare(log_csv: Path, scan_csvs: list[Path]) -> tuple[str, list[str]]:
             flags[key] = _split(r["flags"])
             if r["tool_commit"]:
                 tool_commits.add(r["tool_commit"])
+            if r.get("profile"):
+                profiles.add(r["profile"])
 
     datasets = sorted({d for d, _ in flags})
     expected = {k for k in log if k[0] in datasets}
@@ -122,7 +135,7 @@ def compare(log_csv: Path, scan_csvs: list[Path]) -> tuple[str, list[str]]:
     if errors:
         fail(errors)
 
-    checks = sorted(set().union(*flags.values()))
+    checks = sorted(ran.union(*flags.values()))
     columns = [*checks, "any check"]
 
     def cells(keys: list[tuple[str, int]]) -> list[str]:
@@ -141,6 +154,9 @@ def compare(log_csv: Path, scan_csvs: list[Path]) -> tuple[str, list[str]]:
         provenance.append([f"`{path.as_posix()}`", f"SHA-256 `{sha256_file(path)}`"])
     provenance += [
         ["P2 tool commit", ", ".join(f"`{c}`" for c in sorted(tool_commits)) or "not recorded in the scan"],
+        # The flags depend on the thresholds in this profile, so the same tool commit with another
+        # profile gives different flags.
+        ["P2 threshold profile", ", ".join(f"`{p}`" for p in sorted(profiles)) or "not recorded in the scan"],
         ["Generated (UTC)", utc_now()],
     ]
     out = [
@@ -174,6 +190,11 @@ def compare(log_csv: Path, scan_csvs: list[Path]) -> tuple[str, list[str]]:
         "Each cell is flagged episodes / episodes in that row. An episode with several flaw tags counts in "
         "each of their rows. The `no flaw tag` rows show how often checks fire on episodes recorded without "
         "a deliberate flaw.",
+        "",
+        "Every check the scan ran has a column, including checks that never fired."
+        if every_scan_lists_checks
+        else "Only checks that fired at least once have a column: a scan without its `t_<check>` columns "
+        "doesn't say which other checks ran.",
     ]
 
     missed = sorted(k for k in flags if log[k] and not flags[k])
