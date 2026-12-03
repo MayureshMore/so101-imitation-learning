@@ -2,6 +2,41 @@
 
 Updated at the end of every session. Newest session at the top.
 
+## 2026-12-02 · driver: ZP
+
+### Done
+- Setup PR #28 merged (Rebase and merge), after Shradha's approval and green CI. CI only started once the PR was closed and reopened.
+- `zp/docs/plan` rebased onto `main`: only the 5 plan commits are left. Plan PR #38 opened, Shradha requested; it closes #1 when merged.
+- `zp/fix/lerobot-v070` moved onto the rebased plan branch, with the `CONTRIBUTIONS.md` conflict fixed (both ZP lines kept). Its PR goes up as a stacked draft on `zp/docs/plan`.
+- Restructure on #1 accepted (D12, written up by MM in #36). Trial dates set: `quality` Mon 14 Dec, `generalization` Wed 16 Dec.
+- Joined `MSZ-Robotics` on Hugging Face (`ZeelPatel2`, write access). Hardware state posted on #2.
+- Reviews: MM's #29–#34 and #36; SP's SP-1 to SP-4 branches (on #3, #4, #5, #14).
+
+### Next
+- Plan PR merges → rebase the ZP-3 PR onto `main`, mark it ready, ask for a review.
+- ZP-2 (#2): measure and label both power supplies first, then build, then motor IDs.
+- ZP-4 (#9): calibrate and teleop; M1 by Sun 6 Dec.
+- On the arm laptop: `hf auth login` with my own write token; install FFmpeg (LeRobot warns it can't find it) and check video at the ZP-6 dry run.
+
+### Blockers
+- Plan PR #38: Shradha's review.
+
+## 2026-11-30 · driver: ZP
+
+### Done
+- Opened the setup PR (#28) from my account, Shradha requested as reviewer. CI hasn't run on it yet; asked Mayuresh on the PR to check that Actions are enabled.
+- ZP-1 (#1): D1–D4 and D6–D10 accepted, committed on `zp/docs/plan` (`docs(decisions): accept D1-D4 and D6-D10 as lead`). D2: no Trackio Space, the local database is copied off Colab. D1: Colab's Python 3.13 accepted. D4: `<hf-org>` = `MSZ-Robotics`.
+- ZP-3 (#7) on `zp/fix/lerobot-v070`: setup.md for v0.7.0, `--dataset.no_stamp=true` and `CHECK_ONLY=1` in record.sh, `scripts/check_record_args.py`, clean set renamed, W&B key out of `.env.example`. Argument check passes with fake ports on LeRobot v0.7.0 (`410c095e`, Python 3.12.8, Windows), in about 40 s, and creates no dataset folder.
+
+### Next
+- Setup PR merges → rebase `zp/docs/plan` onto `main`, push with `--force-with-lease`, open the plan PR.
+- Plan merges → `git rebase --onto origin/main 278c7fa zp/fix/lerobot-v070`, open the ZP-3 PR. `CONTRIBUTIONS.md` will need a small conflict fix there (both branches add a ZP line).
+- ZP-2 (#2) once the parts are on hand: power supplies first.
+
+### Blockers
+- Setup PR: Shradha's review and CI.
+- Hardware state still to post on #2.
+
 ## 2026-11-29 · driver: MM
 
 ### Done
