@@ -49,7 +49,7 @@ class ScheduleTest(unittest.TestCase):
         self.tmp.cleanup()
 
     def rows(self):
-        with self.csv.open(newline="") as f:
+        with self.csv.open(newline="", encoding="utf-8") as f:
             return list(csv.DictReader(f))
 
     def test_balanced_and_counterbalanced(self):
@@ -92,7 +92,7 @@ class ScheduleTest(unittest.TestCase):
 
 class ReportTest(unittest.TestCase):
     def write(self, rows):
-        tmp = tempfile.NamedTemporaryFile("w", suffix=".csv", delete=False, newline="")
+        tmp = tempfile.NamedTemporaryFile("w", suffix=".csv", delete=False, newline="", encoding="utf-8")
         writer = csv.DictWriter(tmp, fieldnames=evaltool.TRIAL_FIELDS)
         writer.writeheader()
         writer.writerows(rows)
@@ -146,7 +146,7 @@ class ReportTest(unittest.TestCase):
 
 class DemosTest(unittest.TestCase):
     def test_summary(self):
-        with tempfile.NamedTemporaryFile("w", suffix=".csv", delete=False, newline="") as f:
+        with tempfile.NamedTemporaryFile("w", suffix=".csv", delete=False, newline="", encoding="utf-8") as f:
             w = csv.DictWriter(f, fieldnames=evaltool.LOG_FIELDS)
             w.writeheader()
             for ep in range(10):

@@ -83,7 +83,7 @@ def cmd_schedule(args: argparse.Namespace) -> None:
     if args.append:
         new_file = not existing and (not args.append.exists() or args.append.stat().st_size == 0)
         args.append.parent.mkdir(parents=True, exist_ok=True)
-        with args.append.open("a", newline="") as f:
+        with args.append.open("a", newline="", encoding="utf-8") as f:
             writer = csv.DictWriter(f, fieldnames=TRIAL_FIELDS)
             if new_file:
                 writer.writeheader()
