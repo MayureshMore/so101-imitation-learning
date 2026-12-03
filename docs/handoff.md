@@ -2,6 +2,20 @@
 
 Updated at the end of every session. Newest session at the top.
 
+## 2026-12-01 (night) · driver: MM · restructure (D12)
+
+### Done
+- ZP and SP accepted the restructure on #1. SP's condition, accepted by ZP: MM-6 (#19) stays with MM unless P2's `demo-qc scan` is ready by the end of week 4.
+- Branch `mm/docs/plan-v3`, on top of `zp/docs/plan`: `docs/plan.md` v3, D12 in `docs/decisions.md`, the new P1 row and a P1 exception in `CLAUDE.md`, `CODEOWNERS` (README and STATUS to MM, `configs/` to MM and SP), `CONTRIBUTIONS.md`.
+- Issues: #18, #20 and #21 reassigned to SP, with ZP supervising #20 and #21; #27 to MM; #19 notes SP's condition. New issue #35 (SP-9, practice run on `_practice`).
+- Trial dates from ZP: `quality` on Mon 14 Dec, `generalization` on Wed 16 Dec.
+
+### Next
+- The setup PR (#28) and the plan PR merge first; then this branch is rebased onto `main` and marked ready.
+- SP updates the roles in `docs/eval_protocol.md` in the SP-1 PR (SP's file, not changed here).
+- The same P1 row goes to the other three repos' `CLAUDE.md`.
+- MM sends SP times for the Colab pairing session.
+
 ## 2026-11-29 · driver: MM
 
 ### Done
