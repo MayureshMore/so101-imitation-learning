@@ -13,6 +13,7 @@ from collections import Counter
 from itertools import combinations
 from pathlib import Path
 
+import agreement
 from common import fail, git_commit, md_table, parse_float, parse_spot, pct, read_rows, sha256_file, utc_now
 from schedule import KNOWN_MODES, OUTCOMES
 
@@ -98,6 +99,7 @@ def cmd_report(args: argparse.Namespace) -> None:
         print(f"warning: {w}", file=sys.stderr)
     if not trials:
         fail([f"{args.trials_csv}: no scored trials yet ({pending} still have a blank outcome)"])
+    pairs, rescore_pending = agreement.load_pairs(args.trials_csv, args.rescore) if args.rescore else ([], 0)
 
     groups: dict[tuple[str, str], list[dict]] = {}
     for t in trials:
@@ -115,18 +117,17 @@ def cmd_report(args: argparse.Namespace) -> None:
         out.append(f"**{pending} scheduled trials are not scored yet.**")
 
     commit, dirty = git_commit()
-    out += [
-        "",
-        md_table(
-            ["Provenance", ""],
-            [
-                ["Code commit", f"`{commit}`" + (" (with uncommitted changes)" if dirty else "")],
-                ["Input file", f"`{args.trials_csv.as_posix()}`"],
-                ["Input SHA-256", f"`{sha256_file(args.trials_csv)}`"],
-                ["Generated (UTC)", utc_now()],
-            ],
-        ),
+    provenance = [
+        ["Code commit", f"`{commit}`" + (" (with uncommitted changes)" if dirty else "")],
+        ["Input file", f"`{args.trials_csv.as_posix()}`"],
+        ["Input SHA-256", f"`{sha256_file(args.trials_csv)}`"],
     ]
+    if args.rescore:
+        provenance += [
+            ["Rescore file", f"`{args.rescore.as_posix()}`"],
+            ["Rescore SHA-256", f"`{sha256_file(args.rescore)}`"],
+        ]
+    out += ["", md_table(["Provenance", ""], [*provenance, ["Generated (UTC)", utc_now()]])]
 
     summary = []
     for (exp, cond), ts in groups.items():
@@ -216,6 +217,9 @@ def cmd_report(args: argparse.Namespace) -> None:
             "Treat p ≥ 0.05 as a trend, not a result. See docs/eval_protocol.md.",
         ]
 
+    if args.rescore:
+        out += agreement.section(pairs, rescore_pending)
+
     text = "\n".join(out) + "\n"
     if args.out:
         args.out.parent.mkdir(parents=True, exist_ok=True)
@@ -228,4 +232,9 @@ def add_parser(sub: argparse._SubParsersAction) -> None:
     r = sub.add_parser("report", help="write the results tables as Markdown")
     r.add_argument("trials_csv", type=Path)
     r.add_argument("--out", type=Path, help="also write the report to this file")
+    r.add_argument(
+        "--rescore",
+        type=Path,
+        help="blind rescores (results/rescore.csv); adds a scorer-agreement section with Cohen's kappa",
+    )
     r.set_defaults(func=cmd_report)

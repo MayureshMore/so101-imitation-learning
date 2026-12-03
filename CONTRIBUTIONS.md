@@ -56,6 +56,12 @@ Entries say when someone worked inside another person's workstream.
   Ran the notebook on a T4: `MSZ-Robotics/act_pipeline_test` trained for 2000 steps, was pushed
   and loaded back; 575.5 s per 1k steps measured. Found that Trackio Spaces need a paid plan on
   organizations (HTTP 402), so the run's curves were kept from Colab's local database.
+- **2026-12-01, scorer agreement for the blind rescore (#24, tooling only).** `report --rescore
+  results/rescore.csv` adds a "Scorer agreement" section to `RESULTS.md`: per experiment, the
+  share of rescored trials with the same outcome, Cohen's kappa, matching failure modes, and a
+  table of every disagreement. It checks that each rescored trial matches `trials.csv` by order,
+  experiment and video. New module `eval/agreement.py`, 9 new tests. The rescoring itself waits
+  for the trial videos.
 - **2026-11-29, not yet committed:** an audit of the scripts against LeRobot v0.7.0, and a
   prototype demo-quality checker that belongs to P2. Both are described in `docs/handoff.md`
   and go to their owners through issues.
