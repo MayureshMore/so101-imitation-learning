@@ -2,6 +2,25 @@
 
 Updated at the end of every session. Newest session at the top.
 
+## 2026-12-02 · driver: ZP
+
+### Done
+- Setup PR #28 merged (Rebase and merge), after Shradha's approval and green CI. CI only started once the PR was closed and reopened.
+- `zp/docs/plan` rebased onto `main`: only the 5 plan commits are left. Plan PR #38 opened, Shradha requested; it closes #1 when merged.
+- `zp/fix/lerobot-v070` moved onto the rebased plan branch, with the `CONTRIBUTIONS.md` conflict fixed (both ZP lines kept). Its PR goes up as a stacked draft on `zp/docs/plan`.
+- Restructure on #1 accepted (D12, written up by MM in #36). Trial dates set: `quality` Mon 14 Dec, `generalization` Wed 16 Dec.
+- Joined `MSZ-Robotics` on Hugging Face (`ZeelPatel2`, write access). Hardware state posted on #2.
+- Reviews: MM's #29–#34 and #36; SP's SP-1 to SP-4 branches (on #3, #4, #5, #14).
+
+### Next
+- Plan PR merges → rebase the ZP-3 PR onto `main`, mark it ready, ask for a review.
+- ZP-2 (#2): measure and label both power supplies first, then build, then motor IDs.
+- ZP-4 (#9): calibrate and teleop; M1 by Sun 6 Dec.
+- On the arm laptop: `hf auth login` with my own write token; install FFmpeg (LeRobot warns it can't find it) and check video at the ZP-6 dry run.
+
+### Blockers
+- Plan PR #38: Shradha's review.
+
 ## 2026-11-30 · driver: ZP
 
 ### Done
