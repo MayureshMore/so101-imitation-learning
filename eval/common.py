@@ -32,6 +32,16 @@ def read_rows(path: Path) -> tuple[list[str], list[tuple[int, dict[str, str]]]]:
         return [h.strip() for h in (reader.fieldnames or [])], rows
 
 
+# Values of recording_log.csv's `kept` column that mean the episode was kept. The SOP writes
+# `yes` or `redo`; the other spellings are accepted so a hand-edited log still reads the same
+# in every command.
+KEPT_VALUES = ("yes", "y", "true", "1", "kept")
+
+
+def is_kept(value: str) -> bool:
+    return value.strip().lower() in KEPT_VALUES
+
+
 def parse_spot(value: str) -> int:
     """Accept '3' or 'S3'."""
     text = value.strip().upper()

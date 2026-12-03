@@ -22,7 +22,7 @@ from collections import Counter
 from pathlib import Path
 
 import agreement
-from common import fail, pct, read_rows
+from common import fail, is_kept, pct, read_rows
 from stats import load_trials, wilson
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
@@ -90,7 +90,7 @@ def cameras(config: dict) -> str:
 def episodes(log_csv: Path, dataset_repo_id: str) -> int:
     name = dataset_repo_id.split("/")[-1]
     _, rows = read_rows(log_csv)
-    kept = [r for _, r in rows if r.get("dataset") == name and r.get("kept", "").lower() in ("yes", "y", "kept")]
+    kept = [r for _, r in rows if r.get("dataset") == name and is_kept(r.get("kept", ""))]
     if not kept:
         raise Missing(f"no kept episodes of {name} in {log_csv.name}")
     return len(kept)
