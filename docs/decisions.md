@@ -83,3 +83,26 @@ no choice yet), **Superseded by #N**.
 - **Date:** 2026-11-29 · **Proposed by:** MM · **Status:** Accepted by ZP, 2026-11-30
 - **Decision:** `EVAL_EPISODE_TIME_S` = 1.5 × the longest kept episode in the clean set, rounded up to the next 5 s. SP sets it once the clean set is recorded, and it doesn't change for the rest of the project.
 - **Why:** The limit should come from how long the task actually takes, not from a guess. The scaffold's 30 s is a placeholder until then.
+
+## D14. Arm hardware: Hiwonder SO-ARM101 Advanced kit
+
+- **Date:** 2026-12-06 · **Proposed by:** MM · **Status:** Proposed (ZP accepts as lead, after the compatibility test on #2)
+- **Decision:** P1 uses a Hiwonder SO-ARM101 "Advanced Kit", assembled, instead of a Seeed or Waveshare SO-101 kit with Feetech STS3215 servos. MM ordered it on Amazon (sold by Hiwonder-US, listed at $459.99). It arrives on 2026-12-14. The free return window closes on **2027-01-31**, so all the packaging is kept until the compatibility test on #2 has a result.
+- **What the listings say is in the box** (Amazon and RobotShop; #2 records what is actually there):
+  - leader and follower arms, pre-assembled, with PLA printed parts;
+  - 6× HX-10HM and 6× HX-30HM servos, Hiwonder's own magnetic-encoder bus servos; the follower's are listed as 12 V, high torque;
+  - 2× Hiwonder BusLinker V3.0 USB servo boards, in place of the usual Feetech or Waveshare driver boards;
+  - a 300K (480p) wide-angle camera on the gripper, and a 2MP (1080p) wide-angle camera on a spring-loaded desk stand (the stand is what the Advanced kit adds);
+  - power adapters, a USB hub and cables (listed for Hiwonder's kits, not yet confirmed for this one).
+- **Why:** it comes assembled and includes both cameras, so ZP-2 has no arm to build and no camera has to be bought separately.
+- **The risk:** this isn't the arm that `docs/plan.md`, `docs/setup.md` and `scripts/` assume.
+  - LeRobot v0.7.0 (D1) has motor drivers for Feetech, Dynamixel, Damiao and RobStride (`src/lerobot/motors/`), not Hiwonder. Its `so101_follower` and `so101_leader` expect six `sts3215` servos at IDs 1–6, and the handshake on connect refuses a servo that answers with another model number.
+  - Hiwonder's SO-ARM101 manual (docs.hiwonder.com) ships its own `lerobot.zip`: Python 3.10.18, `pip install -e ".[feetech]"`, the `so101_follower` and `so101_leader` types, `lerobot-calibrate`, and the older `python -m lerobot.teleoperate`, `python -m lerobot.record` and `src/lerobot/scripts/train.py`. That suggests the HX servos answer the Feetech protocol, but it doesn't confirm it, and it says nothing about v0.7.0.
+- **Compatibility test (on #2):** ZP runs it when the kit arrives, with the arm clear and correctly powered. It starts with a read-only probe, because `lerobot-calibrate` writes to the servos before it shows a single position: the SO-101 `connect()` runs `configure()` (return delay, acceleration and operating mode, plus PID and the gripper's torque limits on the follower), and calibration then writes homing offsets and position limits. `lerobot-setup-motors` isn't run at all: it rewrites each servo's ID and baud rate in EEPROM, and the arms ship configured.
+- **If the probe or the calibration fails**, in this order:
+  1. **A:** return the kit by 2027-01-31 and buy the Seeed SO-ARM101 Pro. D1 and every script stay as they are.
+  2. **B:** use Hiwonder's `lerobot.zip` and adapt our scripts to it. That gives up D1 (v0.7.0, Python 3.12) and D3 (`lerobot-rollout`), so both need new entries.
+  3. **C:** write an out-of-tree LeRobot plugin for the HX servos on the BusLinker board, so we stay on v0.7.0. LeRobot imports installed packages whose names start with `lerobot_robot_` or `lerobot_teleoperator_` (`register_third_party_plugins`). This is a driver project (protocol, register map, calibration, tests), not a quick fix, and no workstream covers it yet.
+- **Cameras:** the kit's 1080p camera on its stand is the front camera, in place of the plan to use an old phone. The kit's 480p gripper camera is the wrist camera. Both record at 640×480 and 30 fps (`scripts/config.sh`). The front camera still has to sit at a taped mark (SOP §2), so the spring stand is locked in one position and its base is taped down.
+- **Schedule:** P1 stays paused until P2 and P5 ship. Until 2027-01-31, the compatibility test is the only P1 hardware task, so the trial dates in D12 (14 and 16 Dec) are dropped. New dates come in a later entry, once the arm has passed.
+- **Consequences:** if the test passes, ZP-2 becomes "unbox, check the contents, label the supplies, check the servo IDs", and the files listed on #2 change wording; they're in ZP's workstream, so ZP edits them. Each step's outcome is added to this entry.

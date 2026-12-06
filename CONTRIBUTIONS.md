@@ -37,6 +37,9 @@ Entries say when someone worked inside another person's workstream.
 - **2026-11-29, not yet committed:** an audit of the scripts against LeRobot v0.7.0, and a
   prototype demo-quality checker that belongs to P2. Both are described in `docs/handoff.md`
   and go to their owners through issues.
+- **2026-12-06, arm hardware (branch `mm/docs/hiwonder-kit`).** Ordered the Hiwonder SO-ARM101
+  Advanced kit. Done for the lead (ZP): proposed D14 in `docs/decisions.md` (the kit, its
+  return deadline, the fallbacks and the cameras) and drafted the compatibility test for #2.
 
 ## Shradha Pujari (SP)
 
