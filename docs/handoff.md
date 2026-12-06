@@ -2,6 +2,27 @@
 
 Updated at the end of every session. Newest session at the top.
 
+## 2026-12-06 · driver: MM
+
+### Done
+- Hardware change for P1: MM ordered a Hiwonder SO-ARM101 Advanced kit (assembled, HX servos on BusLinker V3.0 boards, both cameras). It arrives on 2026-12-14, and the free return window closes on 2027-01-31. Proposed as D14 in `docs/decisions.md`.
+- Checked what LeRobot v0.7.0 (`~/lerobot`, `410c095e`) writes to the servos:
+  - `lerobot-setup-motors` writes each servo's ID and baud rate to EEPROM.
+  - `lerobot-calibrate` connects first, and the SO-101 `connect()` runs `configure()`: return delay, acceleration and operating mode on both arms, plus PID and the gripper's torque limits on the follower. Calibration then writes homing offsets and position limits.
+  - The connect handshake only reads: it pings IDs 1–6, compares each model number with the STS3215's and reads the firmware registers.
+  - `lerobot-find-cameras` captures at each camera's default mode, so it can't check 640×480 at 30 fps. `OpenCVCamera` raises an error when it can't set the size or fps, so `scripts/teleop.sh` is the real camera check.
+- Drafted the compatibility test for #2, starting with a read-only probe (handshake, then raw positions, then the port closes without disabling torque). The probe imports against v0.7.0 and stops at the port error on a fake port. MM posts the comment.
+
+### Next
+- MM posts the test plan on #2. ZP accepts or changes D14.
+- When the kit arrives: ZP runs the test with the arm clear and correctly powered, and records each step's outcome in D14. All packaging stays until then.
+- If it passes, ZP updates the files listed on #2. If it fails, option A, B or C in D14, decided before 2027-01-31.
+- P1 stays paused until P2 and P5 ship. The compatibility test is the only P1 hardware task before 2027-01-31.
+
+### Blockers
+- The test uses #39 (ZP-3) on the arm laptop: `CHECK_ONLY` in `scripts/record.sh` and the v0.7.0 `docs/setup.md` are there.
+- This branch sits on `zp/docs/plan` (#38), and moves onto `main` once #38 merges.
+
 ## 2026-11-29 · driver: MM
 
 ### Done
