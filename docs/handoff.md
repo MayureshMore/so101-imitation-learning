@@ -6,6 +6,7 @@ Updated at the end of every session. Newest session at the top.
 
 ### Done
 - Hardware change for P1: MM ordered a Hiwonder SO-ARM101 Advanced kit (assembled, HX servos on BusLinker V3.0 boards, both cameras). It arrives on 2026-12-14, and the free return window closes on 2027-01-31. Proposed as D14 in `docs/decisions.md`.
+- ZP has no P1 hardware: MM is ordering all of it, and this kit is the first order. The 30 Nov hardware note on #2 said both kits and supplies were on hand; D14 corrects that.
 - Checked what LeRobot v0.7.0 (`~/lerobot`, `410c095e`) writes to the servos:
   - `lerobot-setup-motors` writes each servo's ID and baud rate to EEPROM.
   - `lerobot-calibrate` connects first, and the SO-101 `connect()` runs `configure()`: return delay, acceleration and operating mode on both arms, plus PID and the gripper's torque limits on the follower. Calibration then writes homing offsets and position limits.
@@ -14,12 +15,14 @@ Updated at the end of every session. Newest session at the top.
 - Drafted the compatibility test for #2, starting with a read-only probe (handshake, then raw positions, then the port closes without disabling torque). The probe imports against v0.7.0 and stops at the port error on a fake port. MM posts the comment.
 
 ### Next
-- MM posts the test plan on #2. ZP accepts or changes D14.
+- MM posted the test plan on #2. ZP accepts or changes D14.
+- Before the test, ZP checks that the arm laptop really has LeRobot v0.7.0 (`410c095e`).
 - When the kit arrives: ZP runs the test with the arm clear and correctly powered, and records each step's outcome in D14. All packaging stays until then.
 - If it passes, ZP updates the files listed on #2. If it fails, option A, B or C in D14, decided before 2027-01-31.
 - P1 stays paused until P2 and P5 ship. The compatibility test is the only P1 hardware task before 2027-01-31.
 
 ### Blockers
+- No P1 hardware is on hand until the kit arrives on 2026-12-14.
 - The test uses #39 (ZP-3) on the arm laptop: `CHECK_ONLY` in `scripts/record.sh` and the v0.7.0 `docs/setup.md` are there.
 - This branch sits on `zp/docs/plan` (#38), and moves onto `main` once #38 merges.
 

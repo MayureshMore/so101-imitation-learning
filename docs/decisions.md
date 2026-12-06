@@ -88,6 +88,7 @@ no choice yet), **Superseded by #N**.
 
 - **Date:** 2026-12-06 · **Proposed by:** MM · **Status:** Proposed (ZP accepts as lead, after the compatibility test on #2)
 - **Decision:** P1 uses a Hiwonder SO-ARM101 "Advanced Kit", assembled, instead of a Seeed or Waveshare SO-101 kit with Feetech STS3215 servos. MM ordered it on Amazon (sold by Hiwonder-US, listed at $459.99). It arrives on 2026-12-14. The free return window closes on **2027-01-31**, so all the packaging is kept until the compatibility test on #2 has a result.
+- **Who has the hardware:** none of the P1 hardware is on hand yet. ZP has none, and MM is ordering all of it; this kit is the first order. The hardware note of 30 Nov on #2 listed both kits and both power supplies as on hand, which wasn't the case.
 - **What the listings say is in the box** (Amazon and RobotShop; #2 records what is actually there):
   - leader and follower arms, pre-assembled, with PLA printed parts;
   - 6× HX-10HM and 6× HX-30HM servos, Hiwonder's own magnetic-encoder bus servos; the follower's are listed as 12 V, high torque;
