@@ -2,6 +2,26 @@
 
 Updated at the end of every session. Newest session at the top.
 
+## 2026-12-07 · driver: MM (restructure, PR #41)
+
+### Done
+- Team restructure: SP is P1 lead, MM backup. `CLAUDE.md` (new shared rules), `.github/CODEOWNERS`
+  and D15 in `docs/decisions.md` on `mm/docs/restructure-2026-12-07`.
+
+### Next
+- SP: review and approve #41 (accepts D15). Then reassign the open P1 issues: every physical task
+  (build, calibration, SOP, recording, trials, failure analysis, generalization) to SP; ZP keeps
+  only scoring trials from videos.
+- MM: ACT training once demos are recorded; statistics; P2 QC scan on P1 data.
+- **Picking up the new rules:** they take effect in a Claude Code session once this PR is merged
+  and you `git switch main && git pull`. Claude Code reads `CLAUDE.md` at the start of every
+  session, so nothing else needs installing. A branch made before the merge still has the old
+  `CLAUDE.md`: rebase it onto `main` (or merge `main` into it) before the next session on it.
+
+### Blockers
+- CI did not start on 2026-12-07 (GitHub Actions incident from 19:29 UTC); re-run once it clears.
+- D12 is on an unmerged branch; D15 supersedes its recording exception.
+
 ## 2026-11-29 · driver: MM
 
 ### Done

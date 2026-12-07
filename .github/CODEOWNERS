@@ -2,36 +2,36 @@
 # The last matching line wins, so the default comes first.
 # A handle only takes effect once that person has write access to the repo.
 
-# Default and project-level files: the P1 lead (ZP)
-*                              @zeelpatel2
+# Default and project-level files: the P1 lead (SP) and backup (MM)
+*                              @Shradhapujari @MayureshMore
 
-# ZP: arm build, calibration, recording SOP, recording demos
-/docs/setup.md                 @zeelpatel2
-/docs/SOP.md                   @zeelpatel2
-/scripts/teleop.sh             @zeelpatel2
-/scripts/record.sh             @zeelpatel2
-/results/recording_log.csv     @zeelpatel2
-/calibration/                  @zeelpatel2
-/media/build/                  @zeelpatel2
+# SP: arm build, LeRobot setup and calibration, recording SOP, recording demos
+/docs/setup.md                 @Shradhapujari
+/docs/SOP.md                   @Shradhapujari
+/scripts/teleop.sh             @Shradhapujari
+/scripts/record.sh             @Shradhapujari
+/results/recording_log.csv     @Shradhapujari
+/calibration/                  @Shradhapujari
+/media/build/                  @Shradhapujari
 
 # MM: training pipeline (ACT on Colab), statistics, P2 QC on P1 data
 /scripts/train.sh              @MayureshMore
 /configs/                      @MayureshMore
 /docs/model_card.md            @MayureshMore
 
-# SP: trial protocol, rubric, scoring, failure analysis, generalization
+# SP: trial protocol, trials, failure analysis, generalization (ZP scores trials from videos)
 /docs/eval_protocol.md         @Shradhapujari
 /docs/failure_analysis.md      @Shradhapujari
 /scripts/eval.sh               @Shradhapujari
-/results/trials.csv            @Shradhapujari
+/results/trials.csv            @Shradhapujari @zeelpatel2
 /media/gifs/                   @Shradhapujari
 
 # Shared files: every owner whose workstream uses them
 # evaltool.py: schedule (SP), report statistics (MM), demos summary (ZP)
 /eval/                         @MayureshMore @Shradhapujari @zeelpatel2
-# config.sh: ports and cameras (ZP), training settings (MM), eval timing (SP)
-/scripts/config.sh             @zeelpatel2 @MayureshMore @Shradhapujari
+# config.sh: ports, cameras and eval timing (SP), training settings (MM)
+/scripts/config.sh             @Shradhapujari @MayureshMore
 
-# Team rules and repo tooling: the lead
-/CLAUDE.md                     @zeelpatel2
-/.github/                      @zeelpatel2
+# Team rules and repo tooling: the lead and backup
+/CLAUDE.md                     @Shradhapujari @MayureshMore
+/.github/                      @Shradhapujari @MayureshMore
