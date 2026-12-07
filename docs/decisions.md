@@ -50,3 +50,10 @@ no choice yet), **Superseded by #N**.
 - **Decision:** Report every success rate as successes/trials with a Wilson 95% interval. Compare two conditions with a two-sided Fisher exact test on success vs. not-success. `eval/evaltool.py report` computes both.
 - **Why:** The team rules require the number of trials and a confidence interval for robot trials. With 20 trials per condition, the Wilson interval behaves better than the normal approximation near 0% and 100%, and Fisher's test is exact for small counts.
 - **Consequence:** only large differences reach p < 0.05 with 20 trials per condition. `docs/eval_protocol.md` has the table. Smaller gaps are reported as trends.
+
+## D15. Restructure: SP leads P1 and owns the physical work
+
+- **Date:** 2026-12-07 · **Proposed by:** MM · **Status:** Proposed (SP accepts by approving this PR)
+- **Decision:** SP becomes the P1 lead, with MM as backup. SP owns the arm build, LeRobot setup and calibration, the recording SOP, recording demos, running trials, failure analysis and the generalization experiment. MM owns ACT training on Colab, statistical evaluation and running P2's QC scan on P1 data. ZP only scores trials from saved videos, which is off the critical path.
+- **Why:** tasks assigned to ZP were stalling for days and blocking training, which waits on recorded demos. Putting every physical task with the person who has the hardware removes the hand-off.
+- **Consequence:** supersedes D12's exception that left recording with ZP (D12 is on an unmerged branch; this entry wins when both land). `CLAUDE.md` and `.github/CODEOWNERS` change in the same PR. The backup merges and updates `docs/STATUS.md` after 48 hours without the lead; the 3-day rule and a WIP cap of 2 tasks per person apply (team `CLAUDE.md` section 11).
