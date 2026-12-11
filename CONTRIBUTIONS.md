@@ -40,4 +40,4 @@ Entries say when someone worked inside another person's workstream.
 
 ## Shradha Pujari (SP)
 
-- No work recorded yet.
+- **2026-11-30, trial protocol v1 (#3, SP-1).** Froze `docs/eval_protocol.md` against plan v2: cut the experiments to `quality` and `generalization` (D9), accepted D5, defined safety stops and how they are scored, the redo rule, the reset procedure for `lerobot-rollout`, the three-pass fill of `results/trials.csv` (D8), the `video_ref` format (D4), the time-limit rule (D10) and how `evaltool schedule` interleaves conditions. Rewrote MM's scaffold draft; the significance table is MM's, unchanged.

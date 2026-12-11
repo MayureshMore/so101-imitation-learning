@@ -45,10 +45,15 @@ no choice yet), **Superseded by #N**.
 
 ## D5. Evaluation protocol
 
-- **Date:** 2026-11-29 · **Drafted by:** MM · **Owner:** SP · **Status:** Proposed (in the plan, v2; SP accepts it in SP-1)
+- **Date:** 2026-11-29 · **Drafted by:** MM · **Owner:** SP · **Status:** Accepted by SP, 2026-11-30 (SP-1, #3)
 - **Draft:** `docs/eval_protocol.md`. 20 trials per condition, 4 at each spot S1–S5, in randomised order. Conditions that are compared run in interleaved blocks in the same session. Each trial is scored from its video as `success`, `partial` or `fail`, and every `partial` or `fail` gets one failure mode.
 - **Proposed answer to the open question:** "cube in the bowl, arm never returns home" is `partial`, with failure mode `no_return_home`. It keeps the success test strict (cube in bowl **and** arm home) without hiding that the main goal was reached.
 - **Rule:** once SP accepts this entry, it does not change during an experiment. Any later change needs a new entry.
+- **Owner's note (2026-11-30):** accepted as proposed: "cube in the bowl, arm never returns home" is `partial` with `no_return_home`. Protocol v1 in `docs/eval_protocol.md` adds three rules the draft left open:
+  - **Safety stops:** only ZP calls one. A stop caused by the policy is a real trial, scored from the video up to the stop (`fail` if the cube was never grasped and lifted, `partial` if it was), and never redone.
+  - **Redo rule:** a redo is allowed only for a setup mistake, or a fault before the policy moves or clearly outside the arm, never because the policy failed.
+  - **Push-in:** a cube pushed or dragged into the bowl without a lift is `fail` (`other`, note `push_in`); `success` needs a lift.
+  - **Who fills what:** `results/trials.csv` is filled in three passes (SP schedules, ZP fills `video_ref` and `notes`, SP scores from video), following D8.
 
 ## D6. Statistics for trial results
 
