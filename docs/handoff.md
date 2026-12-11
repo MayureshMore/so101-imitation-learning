@@ -2,6 +2,21 @@
 
 Updated at the end of every session. Newest session at the top.
 
+## 2026-11-30 (2) · driver: SP
+
+### Done
+- Checked ZP's state: setup PR #28 is open with SP as requested reviewer; nothing is merged into `main`. Ran its CI steps locally on `8101c25`: 9 tests OK, all pre-commit hooks pass, all scripts parse.
+- SP-2 (#4) on branch `sp/docs/scoring-guide`: scoring guide in `docs/failure_analysis.md` (first-unrecovered-failure rule, tie order, `hesitation` ≥ 2.0 s, `duration_s` timing, per-trial steps). Six modes kept, so no `KNOWN_MODES` change. Pilot episodes picked: 1, 4, 5, 6, 9, 15, 19, 25, 30, 46 of `lerobot/svla_so101_pickplace`.
+- SP-1 (#3) is on `sp/docs/eval-protocol-v1`, pushed (previous session).
+
+### Next
+- SP: submit the review on PR #28 so ZP can merge.
+- SP: score the 10 pilot episodes and fill the pilot table; send MM the episode numbers (not scores) for a blind score.
+- SP-3 (#5): D11 for `lighting` and `bowl_moved`.
+
+### Blockers
+- SP-1 and SP-2 PRs wait for the setup and plan PRs (#1). Both branches add to `CONTRIBUTIONS.md` and `docs/handoff.md`, so the second to merge needs a small rebase.
+
 ## 2026-11-29 · driver: MM
 
 ### Done
