@@ -63,7 +63,7 @@ scripts/train.sh so101_cube_to_bowl_sloppy act_sloppy50
 # 4. Evaluate: schedule trials, run them block by block, score, report
 python eval/evaltool.py schedule --experiment quality --conditions clean50 sloppy50 \
     --seed 1 --append results/trials.csv
-scripts/eval.sh HF_USER/act_clean50 act_clean50 5
+scripts/eval.sh HF_USER/act_clean50 quality_clean50 5   # CHECK_ONLY=1 checks the flags with no arm
 python eval/evaltool.py report results/trials.csv --out results/RESULTS.md
 ```
 
